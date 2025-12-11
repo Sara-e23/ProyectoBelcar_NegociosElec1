@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Políticas de Garantía - Belcar</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Estilos Base (Dark Mode Belcar) */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: #121212;
+      color: #e0e0e0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      padding: 40px 20px;
+      display: flex;
+      justify-content: center;
+    }
+
+    /* Contenedor tipo "Documento Legal" pero moderno */
+    .warranty-container {
+      background-color: #1a1a1a;
+      max-width: 900px;
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+      border: 1px solid #333;
+    }
+
+    /* Header del documento */
+    .warranty-header {
+      background: linear-gradient(90deg, #111 0%, #222 100%);
+      padding: 40px;
+      border-bottom: 4px solid #00ffcc;
+      text-align: center;
+    }
+
+    .warranty-header h1 {
+      color: #fff;
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .warranty-header h1 span { color: #00ffcc; }
+
+    .warranty-header p { color: #aaa; font-size: 1.1rem; }
+
+    /* Cuerpo del contenido */
+    .warranty-body { padding: 40px; }
+
+    /* Secciones Principales */
+    .policy-section {
+      margin-bottom: 50px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      color: #fff;
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+      border-bottom: 1px solid #444;
+      padding-bottom: 10px;
+    }
+
+    .section-title i { color: #00ffcc; }
+
+    /* Tarjetas de detalle */
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .detail-card {
+      background-color: #252525;
+      padding: 25px;
+      border-radius: 8px;
+      border-left: 3px solid #444;
+      transition: all 0.3s;
+    }
+
+    .detail-card:hover {
+      border-left-color: #00ffcc;
+      transform: translateY(-5px);
+      background-color: #2a2a2a;
+    }
+
+    .detail-card h3 { color: #fff; margin-bottom: 10px; font-size: 1.1rem; }
+    .detail-card p { color: #ccc; font-size: 0.95rem; line-height: 1.5; }
+
+    /* Lista de Exclusiones (Alertas) */
+    .exclusions-box {
+      background-color: rgba(255, 99, 71, 0.1); /* Rojizo transparente */
+      border: 1px solid #ff6347;
+      padding: 20px;
+      border-radius: 8px;
+      margin-top: 20px;
+    }
+
+    .exclusions-box h3 { color: #ff6347; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+    .exclusions-box ul { padding-left: 20px; }
+    .exclusions-box li { color: #ddd; margin-bottom: 8px; }
+
+    /* Botón de regreso */
+    .btn-container { text-align: center; margin-top: 40px; }
+    
+    .btn-back {
+      background-color: transparent;
+      border: 2px solid #00ffcc;
+      color: #00ffcc;
+      padding: 12px 30px;
+      font-weight: bold;
+      text-decoration: none;
+      border-radius: 50px;
+      transition: all 0.3s;
+      display: inline-block;
+    }
+
+    .btn-back:hover {
+      background-color: #00ffcc;
+      color: #000;
+      box-shadow: 0 0 20px rgba(0, 255, 204, 0.4);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="warranty-container">
+    
+    <div class="warranty-header">
+      <h1>Garantía <span>Belcar</span></h1>
+      <p>Tu satisfacción y seguridad son nuestra prioridad. Conoce cómo protegemos tu inversión.</p>
+    </div>
+
+    <div class="warranty-body">
+
+      <div class="policy-section">
+        <h2 class="section-title"><i class="fas fa-box-open"></i> Garantía en Autopartes y Accesorios</h2>
+        
+        <div class="details-grid">
+          <div class="detail-card">
+            <h3>🛡️ 30 Días por Defectos de Fábrica</h3>
+            <p>Todos nuestros productos físicos (refacciones, accesorios, gadgets) cuentan con 30 días naturales de cobertura directa con nosotros. Si la pieza falla por defecto de manufactura, la cambiamos sin costo.</p>
+          </div>
+          <div class="detail-card">
+            <h3>🔄 Cambios por Incompatibilidad</h3>
+            <p>¿No le quedó a tu auto? Tienes 5 días después de recibir el producto para solicitar un cambio, siempre y cuando el producto no haya sido montado, ensuciado o dañado.</p>
+          </div>
+        </div>
+
+        <div class="exclusions-box">
+          <h3><i class="fas fa-exclamation-triangle"></i> Lo que NO cubrimos en partes:</h3>
+          <ul>
+            <li>Piezas eléctricas (sensores, computadoras) que hayan sido conectadas (riesgo de corto externo).</li>
+            <li>Daños ocasionados por mala instalación realizada fuera de nuestros talleres autorizados.</li>
+            <li>Desgaste natural excesivo por uso en condiciones extremas (ej. carreras).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="policy-section">
+        <h2 class="section-title"><i class="fas fa-wrench"></i> Garantía en Servicios de Taller</h2>
+        
+        <div class="details-grid">
+          <div class="detail-card">
+            <h3>🔧 Alineación y Balanceo</h3>
+            <p><strong>Garantía: 7 días o 500 km.</strong><br> Si sientes vibraciones o el volante se carga hacia un lado nuevamente en este periodo, reajustamos el servicio totalmente gratis.</p>
+          </div>
+          <div class="detail-card">
+            <h3>🛢️ Cambio de Aceite y Afinación</h3>
+            <p><strong>Garantía de Satisfacción.</strong><br> Garantizamos que utilizamos los fluidos y filtros originales especificados en tu orden. Cualquier fuga derivada del servicio (filtro mal apretado) se corrige sin costo inmediato.</p>
+          </div>
+          <div class="detail-card">
+            <h3>⚡ Instalación de Accesorios</h3>
+            <p><strong>Garantía de Mano de Obra: 60 días.</strong><br> Si instalamos un estéreo, luces o kit deportivo y se afloja o desconecta por error humano, lo reparamos sin preguntas.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="policy-section" style="margin-bottom: 0;">
+        <h2 class="section-title"><i class="fas fa-clipboard-check"></i> ¿Cómo hacer válida tu garantía?</h2>
+        <p style="color: #ccc; margin-bottom: 20px;">El proceso es simple y transparente:</p>
+        
+        <div style="background: #222; padding: 20px; border-radius: 8px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center;">
+            <div style="flex: 1; min-width: 200px;">
+                <strong style="color: #00ffcc; font-size: 1.2rem;">1. Reporta</strong>
+                <p style="font-size: 0.9rem; color: #aaa;">Envía un correo a Belcar@gmail.com con tu No. de Pedido y fotos del problema.</p>
+            </div>
+            <div style="flex: 1; min-width: 200px;">
+                <strong style="color: #00ffcc; font-size: 1.2rem;">2. Evalúa</strong>
+                <p style="font-size: 0.9rem; color: #aaa;">Nuestro equipo técnico revisará el caso en menos de 24 horas hábiles.</p>
+            </div>
+            <div style="flex: 1; min-width: 200px;">
+                <strong style="color: #00ffcc; font-size: 1.2rem;">3. Resuelve</strong>
+                <p style="font-size: 0.9rem; color: #aaa;">Te enviaremos una guía de devolución o agendaremos una cita en taller.</p>
+            </div>
+        </div>
+      </div>
+
+      <div class="btn-container">
+        <a href="index.html" class="btn-back">← Volver a la Tienda</a>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>

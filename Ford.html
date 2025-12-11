@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fondo de Pantalla Completa</title>
+    <style>
+        body, html {
+            /* Aseguramos que el cuerpo ocupe toda la altura */
+            height: 100%;
+            margin: 0;
+        }
+
+        .fondo-pantalla {
+            /* 1. La ruta de tu imagen */
+            background-image: url('jpg');
+
+            /* 2. Asegura que cubra todo el espacio disponible */
+            height: 100%; 
+
+            /* 3. Centra la imagen y evita que se repita */
+            background-position: center;
+            background-repeat: no-repeat;
+
+            /* 4. LA CLAVE: Escala la imagen para cubrir todo el contenedor 
+               sin perder proporciones (recortará lo que sobre) */
+            background-size: cover;
+            
+            /* Opcional: Para que la imagen se quede fija al hacer scroll */
+            background-attachment: fixed;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="fondo-pantalla">
+        </div>
+
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Factura Electrónica (CFDI) | Belcar</title>
+    <style>
+        body {
+            font-family: 'Courier New', Courier, monospace; /* Fuente tipo documento */
+            background-color: #555; /* Fondo oscuro detrás del papel */
+            display: flex;
+            justify-content: center;
+            padding: 40px 0;
+            margin: 0;
+        }
+
+        .invoice-sheet {
+            background-color: white;
+            width: 800px; /* Ancho carta */
+            min-height: 900px;
+            padding: 50px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+            position: relative;
+        }
+
+        /* Encabezado */
+        .header { display: flex; justify-content: space-between; border-bottom: 2px solid #000; padding-bottom: 20px; margin-bottom: 30px; }
+        .logo-area h1 { margin: 0; letter-spacing: 2px; }
+        .fiscal-data { text-align: right; font-size: 12px; }
+
+        /* Cuerpos de datos */
+        .client-info { background: #f9f9f9; padding: 15px; margin-bottom: 30px; border: 1px solid #ddd; }
+        .row { display: flex; justify-content: space-between; margin-bottom: 5px; }
+        
+        /* Tabla de Conceptos */
+        table { width: 100%; border-collapse: collapse; margin-bottom: 30px; }
+        th { background: #000; color: white; padding: 10px; text-align: left; }
+        td { padding: 10px; border-bottom: 1px solid #ccc; }
+        .text-right { text-align: right; }
+
+        /* Sellos Digitales (Requisito visual) */
+        .digital-seals { font-size: 9px; word-break: break-all; color: #555; margin-top: 50px; border-top: 1px dashed #999; padding-top: 10px; }
+        
+        /* Botones de Acción (No se imprimen) */
+        .actions {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+        }
+        .btn { padding: 15px 25px; border-radius: 50px; text-decoration: none; font-weight: bold; font-family: sans-serif; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
+        .btn-download { background: #28a745; color: white; }
+        .btn-home { background: #007bff; color: white; }
+
+    </style>
+</head>
+<body>
+
+    <div class="invoice-sheet">
+        
+        <div class="header">
+            <div class="logo-area">
+                <h1>BELCAR</h1>
+                <p>AUTOMOTIVE GROUP S.A. DE C.V.</p>
+                <p style="font-size: 11px;">Régimen General de Ley Personas Morales</p>
+            </div>
+            <div class="fiscal-data">
+                <strong>FACTURA ELECTRÓNICA (CFDI 4.0)</strong><br>
+                Folio: <span style="color:red">FCT-001</span><br>
+                Fecha: 2025-05-20<br>
+                Lugar de Expedición: 20000<br>
+                RFC Emisor: DEMO123456XX0
+            </div>
+        </div>
+
+        <div class="client-info">
+            <div class="row">
+                <strong>RECEPTOR:</strong> 
+                <span>CLIENTE GENÉRICO MOSTRADOR</span>
+            </div>
+            <div class="row">
+                <strong>RFC:</strong> 
+                <span>XAXX010101000</span>
+            </div>
+            <div class="row">
+                <strong>USO CFDI:</strong> 
+                <span>G03 - Gastos en general</span>
+            </div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>CANT</th>
+                    <th>CONCEPTO / DESCRIPCIÓN</th>
+                    <th>PRECIO U.</th>
+                    <th class="text-right">IMPORTE</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>80131500 - Apartado de Vehículo (Audi R8 Spyder)</td>
+                    <td>$4,310.34</td>
+                    <td class="text-right">$4,310.34</td>
+                </tr>
+                <tr style="height: 100px;"><td colspan="4"></td></tr>
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="2"></td>
+                    <td class="text-right"><strong>SUBTOTAL:</strong></td>
+                    <td class="text-right">$4,310.34</td>
+                </tr>
+                <tr>
+                    <td colspan="2"></td>
+                    <td class="text-right"><strong>IVA (16%):</strong></td>
+                    <td class="text-right">$689.66</td>
+                </tr>
+                <tr style="font-size: 1.2em;">
+                    <td colspan="2"></td>
+                    <td class="text-right" style="background: #eee;"><strong>TOTAL:</strong></td>
+                    <td class="text-right" style="background: #eee;"><strong>$5,000.00 MXN</strong></td>
+                </tr>
+            </tfoot>
+        </table>
+
+        <div class="digital-seals">
+            <strong>Sello Digital del CFDI (Simulado):</strong><br>
+            kL9s8d7f6G5h4j3k2L1ñ0P9o8i7u6y5t4r3e2w1q0A9s8d7f6G5h4j3k2L1ñ0P9o8i7u6y5t4r3e2w1q...<br><br>
+            <strong>Sello del SAT (Simulado):</strong><br>
+            M1n2b3v4c5x6z7a8s9d0f1g2h3j4k5l6ñ7p8o9i0u1y2t3r4e5w6q7... <br><br>
+            <p style="text-align: center; font-size: 11px; margin-top: 20px;">Este documento es una representación impresa de un CFDI (Simulación Académica).</p>
+        </div>
+
+    </div>
+
+    <div class="actions">
+        <a href="#" class="btn btn-download" onclick="alert('Descargando XML y PDF simulados...')">📥 Descargar PDF</a>
+        <a href="index.html" class="btn btn-home">🏠 Finalizar</a>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Pago con Monedero | Belcar</title>
+    <style>
+        body { font-family: sans-serif; background: #f4f4f4; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .wallet-card { background: white; padding: 40px; border-radius: 10px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.1); max-width: 400px; width: 100%; }
+        .balance-box { background: #333; color: #fff; padding: 20px; border-radius: 8px; margin: 20px 0; }
+        .balance-amount { font-size: 32px; font-weight: bold; color: #4caf50; } /* Verde dinero */
+        .btn-pay { background: #000; color: white; padding: 15px; width: 100%; border: none; border-radius: 5px; font-size: 16px; cursor: pointer; text-decoration: none; display: block; box-sizing: border-box;}
+        .btn-saldo { background: #202020; color: white; padding: 15px; width: 100%; border: none; border-radius: 5px; font-size: 16px; cursor: pointer; text-decoration: none; display: block; box-sizing: border-box;}
+        .btn-pay:hover { background: #333; }
+        .alert { font-size: 12px; color: #666; margin-top: 15px; }
+    </style>
+</head>
+<body>
+    <div class="wallet-card">
+        <h2>📱 Monedero Belcar</h2>
+        <p>Utiliza tu saldo para hacer una donación.</p>
+        
+        <div class="balance-box">
+            <span>Saldo Disponible:</span>
+            <div class="balance-amount">$150,000.00 MXN</div>
+        </div>
+
+        <p>Monto a descontar: <strong>$20.00 MXN</strong></p>
+
+        <a href="confirmacion-micro.html" class="btn-pay">Pagar con Saldo</a>
+        <br>
+        <a href="" class="btn-saldo">Agregar Saldo</a>
+        
+        <div class="alert">* Al confirmar, tu nuevo saldo será $149,980.00</div>
+        <div style="margin-top: 20px; opacity: 0.5;">
+                <a href="error-pago.html" style="font-size: 10px; color: red;">[DEV] Simular Error de Tarjeta</a>
+            </div>
+        <a href="metodos.html" style="display:block; margin-top:20px; color:#999; text-decoration:none;">Cancelar</a>
+    </div>
+</body>
+</html>

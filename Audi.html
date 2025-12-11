@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Audi</title>
+  <link rel="stylesheet" href="CssNike.css">
+  <style>
+        .menu a:hover {
+      color: #4c94b6;
+    }
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Helvetica, Arial, sans-serif;
+            background-color: #0e1116; /* Fondo oscuro */
+            color: #ffffff;
+            line-height: 1.5;
+        }
+    h2 {
+      color: rgb(47, 134, 216);
+      text-align: center;
+      font-size: 26px;
+      margin: 30px 0 15px;
+    }
+    /* Agrega esto a tu <style> existente */
+    .imagen-central {
+      text-align: center; /* Centra la imagen horizontalmente */
+      margin: 20px 0;     /* Un poco de espacio arriba y abajo */
+    }
+
+    .imagen-central img {
+      width: 200px;       /* CAMBIA ESTE NÚMERO para ajustar el tamaño */
+      max-width: 100%;    /* Asegura que no se salga de la pantalla en celulares */
+      height: auto; }
+
+
+    .productos {      display: flex;
+      justify-content: center;      
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    /* 1. Estilo para la TARJETA (el contenedor) */
+    .producto {
+      width: 500px;           /* Ancho FIJO: esto hace que todas midan lo mismo de ancho */
+      height: 400px;          /* Altura FIJA: esto hace que todas midan lo mismo de alto */
+      border: 1px solid #333; /* Un borde sutil */
+      border-radius: 10px;    /* Bordes redondeados */
+      padding: 15px;          /* Espacio interior */
+      background-color: #1a1a1a; /* Fondo oscuro para que resalte */
+      
+      /* Truco para centrar todo perfecto dentro de la tarjeta */
+      display: flex;
+      flex-direction: column; /* Pone la imagen arriba y texto abajo */
+      align-items: center;    /* Centra horizontalmente */
+      justify-content: space-between; /* Distribuye el espacio para que se vean parejas */
+      margin-bottom: 20px;
+    }
+
+    /* 2. Estilo para la IMAGEN dentro de la tarjeta */
+    .producto img {
+      width: 100%;            /* Que ocupe todo el ancho disponible de la tarjeta */
+      height: 250px;          /* Altura FIJA: Obliga a todas las fotos a ser igual de altas */
+      object-fit: cover;      /* CLAVE: Corta la imagen si sobra para no deformarla (no se ve estirada) */
+      border-radius: 5px;
+    }
+
+    /* 3. Estilo para el TÍTULO */
+    .producto h3 {
+      color: rgb(52, 108, 190);           /* Texto blanco */
+      font-size: 18px;
+      margin-top: 1px;        /* Espacio arriba del título */    
+    text-align: center;     /* Centra el texto */
+    }
+  </style>
+
+</head>
+<body>
+
+  <!-- Barra de navegación -->
+<nav>
+  <a href="index.html" class="logo">
+    <img src="Logos/logonav.png" alt="Belcar" style="height: 50px; width: auto;">
+  </a>
+
+  <div class="menu">
+    <div class="dropdown">
+      <a href="#">Marcas de Autos</a>
+      <div class="dropdown-content">
+        <a href="Audi.html">Audi</a>
+        <a href="Porshe.html">Porsche</a>
+        <a href="Ford.html">Ford</a>
+        <a href="Crocs.html">BMW</a>
+      </div>
+    </div>
+    <div class="dropdown">
+      <a href="#">Novedades</a>
+      <div class="dropdown-content">
+        <a href="paginaC.html">Modelos recientes</a>
+        <a href="paginaC.html">Ediciones exclusivas</a>
+      </div>
+    </div>
+    <div class="dropdown">
+      <a href="#">Accesorios</a>
+      <div class="dropdown-content">
+        <a href="paginaC.html">Refacciones</a>
+        <a href="paginaC.html">Servicios</a>
+      </div>
+    </div>
+    <div class="dropdown">
+      <a href="#">Promociones</a>
+      <div class="dropdown-content">
+        <a href="paginaC.html">Bonos de descuento</a>
+        <a href="paginaC.html">Liquidación</a>
+      </div>
+    </div>
+    <div class="dropdown">
+      <a href="Contactanos.html">Contáctanos 📞</a>
+    </div>
+  </div>
+
+  <!-- 🚀 DOCUMENTACIÓN SEPARADA A LA DERECHA -->
+  <div class="dropdown" style="margin-right: 30px;">
+    <a href="#">📄</a>
+    <div class="dropdown-content">
+      <a href="tecnologia.html">Tipo de tecnología</a>
+      <a href="disponibilidad.html">Disponibilidad</a>
+      <a href="infraestructura.html">Infraestructura</a>
+    </div>
+  </div>
+
+  <div class="perfil">
+    <a href="#" class="tablink" onclick="mostrarSeccion('carrito', event)">🛒</a>
+    <i onclick="window.location.href='Usuario.html'" title="Perfil">👤</i>
+  </div>
+</nav>
+
+  <div class="perfil" style="position: relative;">
+    <div id="menuPerfil" style="cursor: pointer; display: none;" onclick="toggleMenu()">👤</div>
+    <div id="submenuPerfil" style="display: none; position: absolute; right: 0; top: 30px; background-color: #222; border: 1px solid #444; border-radius: 5px; padding: 8px 0; min-width: 150px; box-shadow: 0 2px 8px rgba(0,0,0,0.3); z-index: 1000;">
+      <a href="Usuario.html" style="display: block; padding: 10px 20px; color: white; text-decoration: none;">👤 Perfil</a>
+      <a href="#" onclick="cerrarSesion()" style="display: block; padding: 10px 20px; color: red; text-decoration: none;">🔓 Cerrar sesión</a>
+    </div>
+  </div>
+</nav>
+
+  <div class="imagen-central">
+    <img src="Logos/AudiLogo.png" alt="Audi">
+  </div>
+
+  <!-- Sección Kobe -->
+  <section>
+    <h2> Audi </h2>
+      
+        <!-- Nike Kobe 5 Protro X-Ray -->
+
+    <div class="productos">
+
+      <div class="producto">
+        <a href="R8Spyder.html">
+          <img src="R8Spyder/R8Portada.jpg" alt="Audi R8Spyder">
+        </a>
+        <a href="pago.html" style="
+                  text-decoration: none;
+                  background-color: rgb(52, 108, 190); /* Negro elegante Belcar */
+                  color: white;
+                  padding: 15px 40px;
+                  font-family: sans-serif;
+                  font-weight: bold;
+                  border-radius: 5px;
+                  text-transform: uppercase;
+                  border: 2px solid #000000;
+                  box-shadow: 0 4px 6px rgba(0,0,0,0.3); /* Sombra para resaltar */
+              ">
+                  Precio: $5,000,000 <br>
+                  Apartar ($5,000 MXN)
+              </a>
+        <h3>Audi R8 Spyder</h3>
+      </div>
+
+      <div class="producto">
+        <a href="Audi Fórmula 1.html">
+          <img src="AudiFórmula1/F1Lateral.jpg" alt="Equipo oficial Audi Fórmula 1®">
+        </a>
+        <a href="pago.html" style="
+                  text-decoration: none;
+                  background-color: rgb(52, 108, 190); /* Negro elegante Belcar */
+                  color: white;
+                  padding: 15px 40px;
+                  font-family: sans-serif;
+                  font-weight: bold;
+                  border-radius: 5px;
+                  text-transform: uppercase;
+                  border: 2px solid #000000;
+                  box-shadow: 0 4px 6px rgba(0,0,0,0.3); /* Sombra para resaltar */
+              ">
+                  Precio: $10,000,000 <br>
+                  Apartar ($10,000 MXN)
+              </a>
+        <h3>Equipo oficial Audi Fórmula 1®</h3>
+      </div>
+
+      <div class="producto">
+        <a href="E-tron.html">
+          <img src="E-tron/E-tronCarretera.jpg" alt="e-tron GT quattro">
+        </a>
+        <a href="pago.html" style="
+                  text-decoration: none;
+                  background-color: rgb(52, 108, 190); /* Negro elegante Belcar */
+                  color: white;
+                  padding: 15px 40px;
+                  font-family: sans-serif;
+                  font-weight: bold;
+                  border-radius: 5px;
+                  text-transform: uppercase;
+                  border: 2px solid #000000;
+                  box-shadow: 0 4px 6px rgba(0,0,0,0.3); /* Sombra para resaltar */
+              ">
+                  Precio: $3,200,000 <br>
+                  Apartar ($12,000 MXN)
+              </a>
+        <h3>e-tron GT quattro</h3>
+      </div>
+
+    </div>
+  </section>
+  <script>
+
+  </script>
+
+</body>
+</html>

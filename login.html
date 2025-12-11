@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Belcar - Acceso</title>
+  <style>
+    /* Estilos básicos oscuros para que se vea bien */
+    body {
+      background-color: #000000;
+      color: white;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background-color: #204d77;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 0 80px rgba(2, 133, 255, 0.3);
+      width: 330px;
+      text-align: center;
+    }
+    h2 { color: rgb(255, 255, 255); margin-bottom: 20px; }
+    input {
+      width: 90%;
+      padding: 10px;
+      margin-bottom: 12px;
+      border: none;
+      border-radius: 5px;
+      background-color: #000000;
+      color: rgb(255, 255, 255);
+    }
+    /* IMPORTANTE: Este estilo indica error */
+    .error { color: #ff4444; font-size: 14px; margin-bottom: 10px; min-height: 20px; }
+    
+    button {
+      width: 100%;
+      padding: 10px;
+      background-color: rgb(16, 73, 158);
+      color: black;
+      font-weight: bold;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    button:hover { background-color: #092b4b; }
+    .toggle { margin-top: 15px; font-size: 0.9em; color: #ccc; cursor: pointer; }
+    .toggle:hover { color: white; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div id="loginForm">
+      <h2>Iniciar Sesión</h2>
+
+      <div class="error" id="loginError"></div>
+      
+      <input type="text" id="loginUsuario" placeholder="Usuario (ej: lino)">
+      <input type="password" id="loginContrasena" placeholder="Contraseña">
+      
+      <button type="button" onclick="iniciarSesion()">Entrar</button>
+      
+      <div class="toggle">¿No tienes cuenta? Crear cuenta (Simulado)</div>
+      <div class="toggle" onclick="window.location.href='index.html'">Entrar como Invitado</div>
+    </div>
+  </div>
+
+  
+  <script>
+    // --- 1. CARGAR DATOS DE PRUEBA (HAN Y LINO) ---
+    // Esto se ejecuta automáticamente al abrir la página.
+    document.addEventListener('DOMContentLoaded', () => {
+        // Tus datos exactos:
+        const usuariosDePrueba = [
+            {
+                "nombre": "Han Jisung",
+                "correo": "han@jisung",
+                "usuario": "han",
+                "contrasena": "123",
+                "rol": "cliente"
+            },
+            {
+                "nombre": "Lee Minho",
+                "correo": "lee@minho.com",
+                "usuario": "lino",
+                "contrasena": "admin",
+                "rol": "administrador"
+            }
+        ];
+
+        // Si no existen cuentas, las guardamos
+        if (!localStorage.getItem("cuentas")) {
+            localStorage.setItem("cuentas", JSON.stringify(usuariosDePrueba));
+            console.log("Usuarios de prueba (Han y Lino) cargados.");
+        }
+    });
+
+    // --- 2. TU FUNCIÓN DE INICIAR SESIÓN (Exactamente la tuya) ---
+    function iniciarSesion() {
+        // 1. Obtiene los valores del formulario
+        // Ahora sí funcionará porque los IDs del HTML coinciden
+        const usuario = document.getElementById("loginUsuario").value.trim();
+        const contrasena = document.getElementById("loginContrasena").value.trim();
+        const errorBox = document.getElementById("loginError");
+
+        // 2. Lee la lista de "cuentas" desde localStorage
+        const cuentas = JSON.parse(localStorage.getItem("cuentas") || "[]");
+        
+        // 3. Busca un usuario que coincida
+        const usuarioEncontrado = cuentas.find(u => u.usuario === usuario && u.contrasena === contrasena);
+
+        // 4. Si lo encuentra...
+        if (usuarioEncontrado) {
+            // Guarda el usuario completo (incluyendo el rol) en "usuarioLogueado"
+            localStorage.setItem("usuarioLogueado", JSON.stringify(usuarioEncontrado));
+
+            // 5. ¡LA LÓGICA CLAVE! Revisa el rol y redirige
+            if (usuarioEncontrado.rol === 'administrador') {
+                // Si es admin (Lino), lo manda a Usuario.html con la señal ?view=admin
+                window.location.href = "Usuario.html?view=admin";
+            } else {
+                // Si es cliente (Han), lo manda a la vista normal
+                window.location.href = "Usuario.html";
+            }
+
+        } else {
+            // Si no encuentra al usuario, muestra un error
+            errorBox.textContent = "Usuario o contraseña incorrectos.";
+        }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error en el Pago | Belcar</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+
+        .error-card {
+            background: white;
+            padding: 50px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 500px;
+            width: 90%;
+            border-top: 5px solid #dc3545; /* Rojo de Alerta/Error */
+        }
+
+        .icon-error {
+            font-size: 60px;
+            color: #dc3545;
+            margin-bottom: 20px;
+        }
+
+        h1 { color: #333; margin-bottom: 10px; }
+        p { color: #666; margin-bottom: 30px; line-height: 1.5; }
+
+        .error-details {
+            background-color: #fff5f5; /* Fondo rojizo muy suave */
+            color: #721c24;
+            padding: 15px;
+            border-radius: 5px;
+            border: 1px solid #f5c6cb;
+            margin-bottom: 30px;
+            font-size: 14px;
+            text-align: left;
+        }
+
+        /* BOTONES DE ACCIÓN */
+        .btn-retry {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: #333; /* Negro Belcar */
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        .btn-retry:hover { background-color: #555; }
+
+        .btn-contact {
+            display: inline-block;
+            color: #007bff;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .btn-contact:hover { text-decoration: underline; }
+
+        btn-back {
+            display: inline-block;
+            color: #007bff;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .btn-contact:hover { text-decoration: underline; }
+
+    </style>
+</head>
+<body>
+
+    <div class="error-card">
+        
+        <div class="icon-error">✖</div>
+        
+        <h1>No pudimos procesar tu pago</h1>
+        <p>Lo sentimos, la transacción ha sido rechazada por la institución bancaria. No se ha realizado ningún cargo a tu cuenta.</p>
+
+        <div class="error-details">
+            <strong>Código de error:</strong> ERR-PAY-402<br>
+            <strong>Motivo:</strong> Fondos insuficientes o tarjeta bloqueada (Simulado).
+        </div>
+
+        <a href="metodos.html" class="btn-retry">
+            🔄 Intentar con otro método de pago
+        </a>
+
+        <a href="contacto.html" class="btn-contact">
+            ¿Necesitas ayuda? Contáctanos
+        </a>
+            <br><br>
+        <a href="index.html" class="btn-back">
+            Volver al inicio
+        </a>
+
+    </div>
+
+</body>
+</html>

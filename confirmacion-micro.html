@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Apartado Exitoso! | Belcar</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+
+        .success-card {
+            background: white;
+            padding: 50px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 500px;
+            width: 90%;
+            border-top: 5px solid #28a745; /* Línea verde de éxito */
+        }
+
+        .icon-check {
+            font-size: 60px;
+            color: #28a745;
+            margin-bottom: 20px;
+        }
+
+        h1 { color: #333; margin-bottom: 10px; }
+        p { color: #666; margin-bottom: 30px; }
+
+        .order-details {
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 5px;
+            text-align: left;
+            margin-bottom: 30px;
+            border: 1px dashed #ccc;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+        .detail-row strong { color: #333; }
+        .detail-row span { color: #555; }
+
+        .total {
+            font-size: 18px;
+            font-weight: bold;
+            color: #000;
+            border-top: 1px solid #ddd;
+            padding-top: 10px;
+            margin-top: 10px;
+        }
+
+        /* BOTONES DE ACCIÓN */
+        .btn-invoice {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background-color: #333;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        .btn-invoice:hover { background-color: #000; }
+
+        .btn-home {
+            display: inline-block;
+            color: #007bff;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .btn-home:hover { text-decoration: underline; }
+
+    </style>
+</head>
+<body>
+
+    <div class="success-card">
+        
+        <div class="icon-check">✔</div>
+        
+        <h1>¡Pago Recibido!</h1>
+        <p>Tu donación a la Iniciativa Verde se cobró correctamente (Simulado).</p>
+
+        <div class="order-details">
+            <div class="detail-row">
+                <strong>No. de Pedido:</strong>
+                <span>PED-2025-001</span>
+            </div>
+            <div class="detail-row">
+                <strong>Concepto:</strong>
+                <span>Donación Iniciativa Verde</span>
+            </div>
+            <div class="detail-row">
+                <strong>Método:</strong>
+                <span>Monedero Electrónico</span>
+            </div>
+            <div class="detail-row">
+                <strong>Fecha:</strong>
+                <span>12/12/2025</span>
+            </div>
+            
+            <div class="detail-row total">
+                <strong>TOTAL PAGADO:</strong>
+                <span>$20.00 MXN</span>
+            </div>
+        </div>
+
+        <p style="font-size: 14px; color: #333; margin-bottom: 10px;">
+            ¿Necesitas comprobante de pago?
+        </p>
+
+        <a href="factura.html" class="btn-invoice">
+            📄 Generar Factura Electrónica
+        </a>
+
+        <a href="index.html" class="btn-home">
+            No gracias, volver al inicio
+        </a>
+
+    </div>
+
+</body>
+</html>

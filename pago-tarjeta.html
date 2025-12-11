@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pago con Tarjeta | Belcar</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .payment-container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 500px;
+        }
+
+        h2 { text-align: center; color: #333; margin-bottom: 30px; }
+
+        .card-icons {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 24px;
+            letter-spacing: 10px;
+            opacity: 0.7;
+        }
+
+        .form-group { margin-bottom: 20px; }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
+
+        input:focus {
+            border-color: #007bff;
+            outline: none;
+        }
+
+        /* Campos en la misma línea (Fecha y CVV) */
+        .row { display: flex; gap: 20px; }
+        .col { flex: 1; }
+
+        /* Botón de Pagar */
+        .btn-pay {
+            width: 100%;
+            padding: 15px;
+            background-color: #28a745; /* Verde para acción de éxito */
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 10px;
+        }
+        .btn-pay:hover { background-color: #218838; }
+
+        .secure-badge {
+            text-align: center;
+            margin-top: 20px;
+            color: #888;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+            text-decoration: none;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="payment-container">
+        
+        <div class="card-icons">💳 🏦</div>
+        <h2>Datos de tu Tarjeta</h2>
+
+        <form action="confirmacion.html">
+            
+            <div class="form-group">
+                <label>Nombre del Titular</label>
+                <input type="text" placeholder="Como aparece en la tarjeta" >
+            </div>
+
+            <div class="form-group">
+                <label>Número de Tarjeta</label>
+                <input type="text" placeholder="0000 0000 0000 0000" maxlength="19" >
+            </div>
+
+            <div class="row">
+                <div class="col">
+                    <div class="form-group">
+                        <label>Vencimiento (MM/AA)</label>
+                        <input type="text" placeholder="MM/AA" maxlength="5" >
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="form-group">
+                        <label>CVV</label>
+                        <input type="password" placeholder="123" maxlength="3" >
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-pay" href="confirmacion.html">
+                Pagar $5,000.00 MXN
+            </button>
+            
+            <p style="font-size: 11px; color: #999; text-align: center; margin-top: 10px;">
+                * En esta simulación no se realiza ningún cargo real.
+            </p>
+            <p style="font-size: 11px; color: #999; text-align: center; margin-top: 10px;">
+                <a href="garantias.html" style="font-size: 10px; color: rgb(6, 131, 2);">GARANTÍA</a>
+            </p>
+
+            <div style="margin-top: 20px; opacity: 0.5;">
+                <a href="error-pago.html" style="font-size: 10px; color: red;">[DEV] Simular Error de Tarjeta</a>
+            </div>
+
+        </form>
+
+        <div class="secure-badge">
+            🔒 Transacción Encriptada (Simulada)
+        </div>
+
+        <a href="metodos.html" class="back-link">Cancelar y volver</a>
+
+    </div>
+
+</body>
+</html>

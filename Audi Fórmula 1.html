@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+      <link rel="stylesheet" href="Css.css">
+    <meta charset="UTF-8">
+    <title>Belcar - Menú</title>
+    <link rel="stylesheet" href="css/style_index.css">
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #000;
+      color: white;
+    }
+
+    /* Navbar */
+    .top-bar {
+      background-color: #111;
+      padding: 15px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.8em;
+      font-weight: bold;
+      color: rgb(255, 0, 0);
+    }
+
+    .menu {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .menu a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+
+    .menu a:hover {
+      color: #d30e0e;
+    }
+
+    .search-container {
+      display: flex;
+      align-items: center;
+      margin-left: auto;
+    }
+
+    .search-container input {
+      padding: 8px 10px;
+      border-radius: 5px 0 0 5px;
+      border: none;
+      outline: none;
+      font-size: 0.95em;
+    }
+
+
+    .icons {
+      display: flex;
+      gap: 15px;
+      margin-left: 20px;
+      font-size: 1.2em;
+    }
+
+    .icons i {
+      color: rgb(255, 0, 0);
+      cursor: pointer;
+    }
+
+    .icons i:hover {
+      color: #24fb41;
+    }
+            .cotizar-container {
+            text-align: center;
+            margin: 50px 0 20px 0;
+        }
+
+        .btn-cotizar {
+            display: inline-block;
+            background-color: rgb(255, 0, 0);
+            color: white;
+            padding: 15px 50px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 0, 0, 0.3);
+            border: 2px solid rgb(255, 0, 0);
+        }
+
+        .btn-cotizar:hover {
+            background-color: transparent;
+            color: rgb(255, 0, 0);
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(255, 0, 0, 0.5);
+        }
+              /* --- 1. ESTILOS GENERALES --- */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Helvetica, Arial, sans-serif;
+            background-color: #0e1116;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        /* --- 2. SECCIÓN SUPERIOR (Texto y VIDEO) --- */
+        .header-section {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .header-section h1 {
+            font-weight: 400;
+            font-size: 3rem;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .description {
+            color: #b0b3b8;
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto 50px auto;
+            text-align: center;
+        }
+
+        .video-container {
+            position: relative;
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-video {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* --- 3. SECCIÓN HERO (Imagen con texto superpuesto) --- */
+        .feature-card {
+            position: relative; 
+            max-width: 1200px;
+            margin: 100px auto;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .feature-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            filter: brightness(0.85);
+            transition: transform 0.7s ease;
+        }
+
+        .feature-card:hover .feature-image {
+            transform: scale(1.03);
+        }
+
+        .overlay-gradient {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 100%);
+            pointer-events: none;
+        }
+
+        .overlay-text {
+            position: absolute;
+            bottom: 40px;
+            left: 40px;
+            color: #ffffff;
+            font-size: 3rem;
+            font-weight: 700;
+            margin: 0;
+            z-index: 2;
+            letter-spacing: -1px;
+        }
+
+        /* --- 4. SECCIÓN DE GALERÍA (4 FOTOS) --- */
+        .gallery-section {
+            margin: 100px auto;
+        }
+
+        .gallery-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .gallery-grid {
+            display: grid; /* Activamos CSS Grid */
+            grid-template-columns: 1fr 1fr; /* Dos columnas iguales */
+            gap: 20px; /* Espacio entre las fotos */
+        }
+
+        .gallery-item {
+            overflow: hidden;
+            border-radius: 8px;
+            height: 300px; /* Altura fija para uniformidad */
+            position: relative;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Asegura que la foto llene el cuadro sin deformarse */
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* --- 5. SECCIONES LATERALES (TEXTO + IMAGEN) --- */
+        .side-by-side-section {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            margin: 120px auto;
+            padding: 20px;
+        }
+
+        /* Clase mágica para invertir el orden (Imagen izquierda / Texto derecha) */
+        .side-by-side-section.reverse {
+            flex-direction: row-reverse;
+        }
+
+        .side-by-side-content {
+            flex: 1;
+        }
+
+        .side-by-side-content h2 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #ffffff;
+        }
+
+        .text-accent {
+            color: #ff3333; /* Un rojo deportivo para subtítulos o énfasis */
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: block;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .side-by-side-content p {
+            font-size: 1.05rem;
+            color: #cccccc;
+            text-align: justify;
+        }
+
+        .side-by-side-image-wrapper {
+            flex: 1;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .side-by-side-image {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* --- RESPONSIVE (MÓVIL) --- */
+        @media (max-width: 768px) {
+            .side-by-side-section, 
+            .side-by-side-section.reverse {
+                flex-direction: column;
+                gap: 30px;
+                margin: 60px auto;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: 1fr; /* 1 sola columna en móvil */
+            }
+            
+            .header-section h1 { font-size: 2rem; }
+            .overlay-text { font-size: 2rem; }
+        }
+
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+<nav>
+  <a href="index.html" class="logo">
+    <img src="Logos/logonav.png" alt="Belcar" style="height: 50px; width: auto;">
+  </a>
+
+  <div class="menu">
+    <div class="dropdown">
+      <a href="#">Marcas de Autos</a>
+      <div class="dropdown-content">
+        <a href="chevrolet.html">Chevrolet</a>
+        <a href="Adidas.html">Porsche</a>
+        <a href="Puma.html">Ford</a>
+        <a href="Crocs.html">BMW</a>
+      </div>
+    </div>
+    <div class="dropdown">
+      <a href="#">Novedades</a>
+      <div class="dropdown-content">
+        <a href="paginaC.html">Modelos recientes</a>
+        <a href="paginaC.html">Ediciones exclusivas</a>
+      </div>
+    </div>
+    <div class="dropdown">
+      <a href="#">Accesorios</a>
+      <div class="dropdown-content">
+        <a href="paginaC.html">Refacciones</a>
+        <a href="paginaC.html">Servicios</a>
+      </div>
+    </div>
+    <div class="dropdown">
+      <a href="#">Promociones</a>
+      <div class="dropdown-content">
+        <a href="paginaC.html">Bonos de descuento</a>
+        <a href="paginaC.html">Liquidación</a>
+      </div>
+    </div>
+    <div class="dropdown">
+      <a href="Contactanos.html">Contáctanos 📞</a>
+    </div>
+  </div>
+  
+
+  <div class="perfil">
+    <a href="#" class="tablink" onclick="mostrarSeccion('carrito', event)">🛒</a>
+    <i onclick="window.location.href='Usuario.html'" title="Perfil">👤</i>
+  </div>
+</nav>
+
+  <div class="perfil" style="position: relative;">
+    <div id="menuPerfil" style="cursor: pointer; display: none;" onclick="toggleMenu()">👤</div>
+    <a id="btnLogin" href="login.html" style="color: rgb(255, 140, 0); display: none; text-decoration: none;">🔐 Iniciar sesión</a>
+    <div id="submenuPerfil" style="display: none; position: absolute; right: 0; top: 30px; background-color: #222; border: 1px solid #444; border-radius: 5px; padding: 8px 0; min-width: 150px; box-shadow: 0 2px 8px rgba(0,0,0,0.3); z-index: 1000;">
+      <a href="Usuario.html" style="display: block; padding: 10px 20px; color: white; text-decoration: none;">👤 Perfil</a>
+      <a href="#" onclick="cerrarSesion()" style="display: block; padding: 10px 20px; color: red; text-decoration: none;">🔓 Cerrar sesión</a>
+    </div>
+  </div>
+</nav>
+       <div class="main-container">
+                
+        <div class="feature-card">
+            <div class="overlay-gradient"></div>
+            
+            <img src="AudiFórmula1/F1Lateral.jpg" alt="Equipo oficial Audi Fórmula 1®" class="feature-image">
+            
+            <h2 class="overlay-text">Equipo oficial Audi Fórmula 1®</h2>
+        </div>
+        <div class="header-section">
+            <h1>La competición es nuestro motor </h1>
+            <p class="description">
+¿Competir al límite? ¿Trabajar en equipo? ¿Luchar por alcanzar una meta imposible? Reto aceptado. 
+Participar en la Fórmula 1® marca el comienzo de una nueva era en la que trasladamos nuestra filosofía “A la vanguardia de la técnica” a 
+la competición más avanzada del mundo. Un nuevo hito apasionante en la legendaria historia de Audi Sport. 
+            </p>
+            <div class="video-container">
+                <video class="hero-video" autoplay loop muted playsinline poster="AudiFórmula1/F1Frente.jpg">
+                    <source src="AudiFórmula1/AudiF1.mp4" type="video/mp4">
+                </video>
+            </div>
+        </div>
+
+        <div class="gallery-section">
+            <h2 class="gallery-title">Detalles de Competición</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item"><img src="AudiFórmula1/F1Fibra.jpg" alt="Detalle 1"></div>
+                <div class="gallery-item"><img src="AudiFórmula1/F1Turbina.jpg" alt="Detalle 2"></div>
+                <div class="gallery-item"><img src="AudiFórmula1/F1Superior.jpg" alt="Detalle 3"></div>
+                <div class="gallery-item"><img src="AudiFórmula1/F1Marca.jpg" alt="Detalle 4"></div>
+            </div>
+        </div>
+
+        <div class="side-by-side-section">
+            <div class="side-by-side-content">
+                <span class="text-accent">Proximas Noticias</span>
+                <h2>Primera carrera de Fórmula 1</h2>
+                <p>
+                 El futuro equipo Audi F1 hará su debut público completo 
+                 en el lanzamiento oficial del equipo en enero de 2026. Poco después, a finales de enero tendrán lugar en Barcelona, España –, todavía a puerta cerrada,
+                  las primeras pruebas de conducción oficiales con los coches de Fórmula 1 de nueva generación. Durante las pruebas posteriores en Bahréin (11–13 de febrero y
+                   18–20 de febrero), el equipo de fábrica de Audi probará en la Fórmula 1 frente al público por primera vez, antes de que el esperado debut de la marca en la 
+                   cima del automovilismo tenga lugar en Melbourne (Australia) del 6 al 8 de marzo.
+            </div>
+            <div class="side-by-side-image-wrapper">
+                <img src="AudiFórmula1/F1Cortina.jpg" alt="Interior Audi" class="side-by-side-image">
+            </div>
+        </div>
+
+        <div class="side-by-side-section reverse">
+            <div class="side-by-side-content">
+                <span class="text-accent">Iluminación</span>
+                <h2>De la herencia del automovilismo al recién llegado a la Fórmula 1</h2>
+                <p>
+                 El pináculo del automovilismo se considera el laboratorio de pruebas más duro del mundo. Los ciclos de desarrollo cortos, la cadena de mando mínima 
+                 y las decisiones rápidas pretenden servir de modelo para toda la empresa. Al mismo tiempo, Audi está cerca de los últimos avances tecnológicos
+                  y materiales. Gracias a la competencia abierta, la Fórmula 1 sirve como motor tecnológico tanto para la movilidad eléctrica como para los combustibles
+                   electrónicos sostenibles –, ambos temas que también son muy relevantes para los modelos de producción. En estos dos ámbitos, la normativa ofrece gran 
+                   libertad y margen para la innovación.
+                </p>
+            </div>
+            <div class="side-by-side-image-wrapper">
+                <img src="AudiFórmula1/F1Llanta.jpg" alt="Luces Audi" class="side-by-side-image">
+            </div>
+        </div>
+
+        <div class="side-by-side-section">
+            <div class="side-by-side-content">
+                <span class="text-accent">Performance</span>
+                <h2>Hitos y el camino hacia la Fórmula 1</h2>
+                <p>
+              Desde la primavera de 2022, Audi desarrolla la unidad de potencia para la Fórmula 1 en Neuburg an der Donau –, 
+              la única ubicación operativa de un equipo de F1 en Alemania. Consta de un motor de combustión interna (ICE) V6 con una cilindrada de 1,6 
+              litros y turbocompresor, un sistema de recuperación de energía (ERS) que incluye almacenamiento de energía (ES) y una unidad generadora de motor eléctrico 
+              (MGU-K), así como una unidad de control electrónico (CU-K). 
+                </p>
+            </div>
+            <div class="side-by-side-image-wrapper">
+                <img src="AudiFórmula1/F1Aleron.jpg" alt="Motor y Ruedas" class="side-by-side-image">
+            </div>
+        </div>
+            <div class="cotizar-container">
+                <a href="cotizar.html" class="btn-cotizar">Cotizar</a>
+            </div>
+    </div>
+
+
+  <!-- FOOTER -->
+<footer style="text-align: center; padding: 20px; background-color: #111; color: #aaa;"> 
+  <a href="aviso_privacidad.html" style="color: #aaa; text-decoration: none;">Aviso de Privacidad</a> | 
+  <a href="politicas.html" style="color: #aaa; text-decoration: none;">Políticas</a> 
+</footer>
+</body>
+</html>

@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Usuario - Belcar</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    /* =========================================
+       1. ESTILOS GENERALES Y DE DISEÑO
+       ========================================= */
+    body { font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; margin: 0; background-color: #121212; color: white; }
+
+    /* NAV SUPERIOR */
+    nav { background-color: black; display: flex; justify-content: space-between; align-items: center; padding: 10px 30px; height: 70px; box-sizing: border-box; border-bottom: 1px solid #333; }
+    .logo img { height: 50px; width: auto; vertical-align: middle; }
+    
+    /* Menú Superior */
+    .menu { display: flex; gap: 25px; align-items: center; }
+    .dropdown { position: relative; display: inline-block; }
+    .dropdown > a { color: white; text-decoration: none; font-weight: bold; font-size: 15px; padding: 10px 0; transition: color 0.3s; }
+    .dropdown > a:hover { color: rgb(102, 15, 15); }
+    .dropdown-content { display: none; position: absolute; background-color: #222; min-width: 160px; box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.5); z-index: 1000; border-radius: 5px; top: 100%; border: 1px solid #444; }
+    .dropdown-content a { color: #ccc; padding: 12px 16px; text-decoration: none; display: block; font-size: 14px; border-bottom: 1px solid #333; }
+    .dropdown-content a:last-child { border-bottom: none; }
+    .dropdown-content a:hover { background-color: #333; color: rgb(255, 0, 0); }
+    .dropdown:hover .dropdown-content { display: block; }
+
+    /* Perfil */
+    .perfil { position: relative; cursor: pointer; font-size: 24px; color: white; }
+    .perfil:hover { color: rgb(0, 153, 255); }
+    .submenu-perfil { display: none; position: absolute; right: 0; top: 40px; background-color: #222; border: 1px solid #444; padding: 15px; min-width: 180px; z-index: 2000; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.5); font-size: 16px; cursor: default; }
+
+    /* LAYOUT Y SIDEBAR */
+    .layout { display: flex; height: calc(100vh - 70px); }
+    .sidebar { width: 220px; background-color: #111; padding-top: 30px; display: flex; flex-direction: column; border-right: 1px solid #222; }
+    .sidebar a { display: flex; align-items: center; gap: 15px; padding: 15px 25px; color: #aaa; text-decoration: none; font-weight: 500; transition: all 0.3s; font-size: 15px; cursor: pointer; }
+    .sidebar a:hover { background-color: #1a1a1a; color: white; border-left: 3px solid rgb(19, 89, 170); }
+    .sidebar a.active { background-color: #222; color: white; border-left: 3px solid rgb(0, 119, 255); font-weight: bold; }
+    .sidebar i { width: 20px; text-align: center; }
+
+    /* MAIN CONTENT */
+    .main { flex: 1; padding: 40px; overflow-y: auto; background-color: #181818; }
+    .section { display: none; animation: fadeIn 0.4s; }
+    .section.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .hidden { display: none !important; }
+
+    /* TABLAS Y ELEMENTOS BÁSICOS */
+    h2 { color: white; border-bottom: 1px solid #333; padding-bottom: 10px; margin-bottom: 20px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 0.95rem; }
+    th { background-color: #252525; color: rgb(17, 56, 116); padding: 15px; text-align: left; }
+    td { border-bottom: 1px solid #333; padding: 15px; color: #ccc; }
+    ul { list-style: none; padding: 0; }
+    li { background-color: #252525; margin-bottom: 10px; padding: 15px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #333; }
+
+    /* BOTONES */
+    button { background-color: rgb(0, 110, 255); color: black; border: none; padding: 8px 16px; border-radius: 4px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+    button:hover { background-color: #0018f0; transform: scale(1.05); }
+    
+    /* CONTROL STOCK Y MODAL */
+    .stock-control { display: flex; align-items: center; gap: 10px; }
+    .stock-control button { background-color: #444; color: white; width: 25px; height: 25px; padding: 0; display: flex; justify-content: center; align-items: center; border-radius: 50%; }
+    .stock-control span { font-weight: bold; min-width: 20px; text-align: center; background-color: #2c2c2c; padding: 5px; border-radius: 5px; }
+    
+    .modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.8); backdrop-filter: blur(3px); }
+    .modal-content { background-color: #222; margin: 10% auto; padding: 30px; border: 1px solid #444; width: 90%; max-width: 400px; border-radius: 12px; }
+    .modal input { width: 100%; padding: 10px; margin: 10px 0 20px 0; background: #333; border: 1px solid #555; color: white; border-radius: 4px; box-sizing: border-box; }
+
+    /* =========================================
+       2. ESTILOS DE LAS MÉTRICAS (NUEVO)
+       ========================================= */
+    :root {
+        --color-tarjeta: #1e1e1e;
+        --color-acento: #14526b;
+        --color-verde-ok: #00ff6a;
+        --color-facebook: #1877F2;
+    }
+    
+    .widgets-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 20px; }
+    
+    .widget-card {
+        background-color: var(--color-tarjeta);
+        border: 1px solid #333;
+        border-radius: 12px;
+        padding: 25px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+    
+    .widget-card h3 {
+        color: var(--color-acento);
+        font-size: 1.1rem;
+        margin-top: 0;
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid var(--color-acento);
+        display: flex; align-items: center; gap: 10px;
+    }
+
+    .lista-metricas li { background: transparent; padding: 12px 0; border: none; border-bottom: 1px solid #333; border-radius: 0; margin: 0; display: flex; justify-content: space-between; }
+    .lista-metricas li:last-child { border-bottom: none; }
+    .metrica-valor { font-weight: 700; color: var(--color-acento); }
+    .metrica-valor-verde { color: var(--color-verde-ok); font-weight: 700; }
+    
+    .metrica-display { text-align: center; padding: 10px 0; }
+    .metrica-display .numero { font-size: 3.5rem; font-weight: 700; color: var(--color-acento); }
+    .metrica-display .unidad { font-size: 1.5rem; color: #aaa; }
+    .metrica-info { text-align: center; font-size: 0.9rem; color: #bbb; margin-top: 5px; }
+    .objetivo-ok { color: var(--color-verde-ok); }
+
+    .graph-placeholder {
+        width: 100%; height: 185px; background-color: #2a2a2a;
+        border: 2px dashed #444; border-radius: 8px;
+        display: flex; align-items: center; justify-content: center;
+        overflow: hidden;
+    }
+    .graph-placeholder img { width: 100%; height: 100%; object-fit: contain; }
+
+    /* --- ESTILOS NUEVOS PARA PEDIDOS --- */
+    .status-badge { padding: 5px 10px; border-radius: 15px; font-size: 0.8rem; font-weight: bold; text-transform: uppercase; display: inline-block; min-width: 80px; text-align: center; }
+    .status-pagado { background-color: rgba(0, 255, 106, 0.15); color: #00ff6a; border: 1px solid #00ff6a; }
+    .status-pendiente { background-color: rgba(255, 193, 7, 0.15); color: #ffc107; border: 1px solid #ffc107; }
+    .status-cancelado { background-color: rgba(255, 99, 71, 0.15); color: #ff6347; border: 1px solid #ff6347; }
+
+    /* Botones de la tabla de pedidos */
+    .btn-action { padding: 5px 10px; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; margin-right: 5px; font-size: 0.8rem; }
+    .btn-proceed { background-color: #00ff6a; color: #121212; }
+    .btn-cancel { background-color: #ff4747; color: white; }
+    .btn-invoice { background-color: #333; color: #00ccff; border: 1px solid #00ccff; }
+    .btn-invoice:hover { background-color: #00ccff; color: #121212; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo">
+    <img src="Logos/logonav.png" alt="Belcar">
+  </a>
+
+  <div class="menu">
+    <div class="dropdown"><a href="#">Marcas de autos</a>
+      <div class="dropdown-content">
+        <a href="Audi.html">Audi</a>
+        <a href="Porsche.html">Porsche</a>
+        <a href="Ford.html">Ford</a>
+        <a href="bmw.html">BMW</a>
+      </div>
+    </div>
+    
+    <div class="dropdown">
+      <a href="#">Novedades</a>
+      <div class="dropdown-content">
+        <a href="paginaC.html">Modelos recientes</a>
+        <a href="paginaC.html">Ediciones exclusivas</a>
+      </div>
+    </div>
+    
+    <div class="dropdown">
+      <a href="#">Accesorios</a>
+      <div class="dropdown-content">
+        <a href="paginaC.html">Refacciones</a>
+        <a href="paginaC.html">Servicios</a>
+      </div>
+    </div>
+    
+    <div class="dropdown">
+      <a href="#">Promociones</a>
+      <div class="dropdown-content">
+        <a href="paginaC.html">Bonos de descuento</a>
+        <a href="paginaC.html">Liquidación</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="perfil" onclick="toggleMenu()">
+    👤
+    <div id="submenuPerfil" class="submenu-perfil">
+        <div style="padding-bottom: 10px; border-bottom: 1px solid #444; margin-bottom: 10px; color: yellow; font-size: 0.9em;">
+            Hola, <span id="navUsuario">Usuario</span>
+        </div>
+        <a onclick="cerrarSesion()" style="color: #ff6b6b; text-decoration: none; display: flex; align-items: center; gap: 10px; cursor: pointer; font-weight: bold;">
+            <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+        </a>
+    </div>
+  </div>
+</nav>
+
+<div class="layout">
+    
+    <div class="sidebar">
+        <a onclick="mostrarSeccion('perfil', event)" class="tablink active"><i class="fas fa-user-circle" style="color: #09ff00;"></i> Perfil</a>
+        
+        <a onclick="mostrarSeccion('carrito', event)" class="tablink usuario-solo"><i class="fas fa-shopping-cart" style="color:#ff0000;"> </i> Carrito</a>
+        <a onclick="mostrarSeccion('historial', event)" class="tablink usuario-solo"><i class="fas fa-box-open" style="color: #0076fd;"></i> Historial</a>
+        
+        <a onclick="mostrarSeccion('seguimiento', event)" class="tablink usuario-solo"><i class="fas fa-truck-fast" style="color: #eebb00;"></i> Seguimiento</a>
+        
+        <a id="btnAdminInventario" onclick="mostrarSeccion('adminPanel', event)" class="tablink admin-solo hidden">
+            <i class="fas fa-cogs" style="color: rgb(0, 102, 255);"></i> Inventario
+        </a>
+        <a id="btnAdminMetricas" onclick="mostrarSeccion('adminMetricas', event)" class="tablink admin-solo hidden">
+            <i class="fas fa-chart-line" style="color: #00ff6a;"></i> Métricas
+        </a>
+        <a id="btnAdminPedidos" onclick="mostrarSeccion('adminPedidos', event)" class="tablink admin-solo hidden">
+            <i class="fas fa-clipboard-list" style="color: #ff00ea;"></i> Pedidos
+        </a>
+        
+        <div style="flex: 1;"></div>
+        <a onclick="mostrarSeccion('contacto', event)" class="tablink usuario-solo"><i class="fas fa-phone" style="color: #00ff6a;"></i> Contáctanos</a>
+    </div>
+
+    <div class="main">
+        <div id="perfil" class="section active">
+            <h2>Mi Perfil</h2>
+            <div style="background: #252525; padding: 20px; border-radius: 10px; border: 1px solid #333;">
+                <p><strong>Nombre:</strong> <span id="perfilNombre"></span></p>
+                <p><strong>Correo:</strong> <span id="perfilCorreo"></span></p>
+                <p><strong>Usuario:</strong> <span id="perfilUsuario"></span></p>
+                <p><strong>Rol:</strong> <span id="perfilRol" style="color: rgb(255, 0, 0);"></span></p>
+            </div>
+        </div>
+
+        <div id="adminPanel" class="section">
+            <h2><i class="fas fa-cogs"></i> Inventario</h2>
+            <button onclick="resetearProductos()" style="background: #333; color: #aaa; font-size: 0.8em;">Restaurar</button>
+            <table id="tablaProductos">
+                <thead><tr><th>Modelo</th><th>Precio</th><th>Stock</th><th>Editar</th></tr></thead>
+                <tbody></tbody>
+            </table>
+        </div>
+
+        <div id="adminMetricas" class="section">
+            <h2><i class="fas fa-chart-bar"></i> Panel de Rendimiento</h2>
+            <div class="widgets-grid">
+
+                <div class="widget-card">
+                    <h3><i class="fab fa-facebook" style="color: var(--color-facebook);"></i> Resumen Campaña (FB)</h3>
+                    <ul class="lista-metricas">
+                        <li><span>Estado</span><span class="metrica-valor-verde">Activa</span></li>
+                        <li><span>Presupuesto</span><span class="metrica-valor">$20.00 MXN</span></li>
+                        <li><span>Alcance (Diario)</span><span class="metrica-valor">753 - 2.2K</span></li>
+                        <li><span>Likes (Diario)</span><span class="metrica-valor">5 - 23</span></li>
+                    </ul>
+                </div>
+                
+                <div class="widget-card">
+                    <h3>🎯 Público (FB)</h3>
+                    <ul class="lista-metricas">
+                        <li><span>Ubicación</span><span class="metrica-valor">Ags (+14km)</span></li>
+                        <li><span>Edad</span><span class="metrica-valor">30 a 55+</span></li>
+                        <li><span>Plataforma</span><span class="metrica-valor">Solo Facebook</span></li>
+                    </ul>
+                </div>
+
+                <div class="widget-card">
+                    <h3>🚗 Velocidad de Carga</h3>
+                    <div class="metrica-display">
+                        <span class="numero">1.8</span><span class="unidad">s</span>
+                    </div>
+                    <p class="metrica-info">Promedio 24h <br><span class="objetivo-ok">Obj: < 2.5s</span></p>
+                </div>
+
+                <div class="widget-card">
+                    <h3>🌐 Navegadores</h3>
+                    <ul class="lista-metricas">
+                        <li><span>Chrome</span><span class="metrica-valor">68%</span></li>
+                        <li><span>Safari</span><span class="metrica-valor">19%</span></li>
+                        <li><span>Edge</span><span class="metrica-valor">8%</span></li>
+                    </ul>
+                </div>
+
+                <div class="widget-card">
+                    <h3><i class="fab fa-facebook"></i> Estimaciones</h3>
+                    <ul class="lista-metricas">
+                        <li><span>Público Total</span><span class="metrica-valor">34M+</span></li>
+                        <li><span>Alcance</span><span class="metrica-valor">200,000</span></li>
+                        <li><span>CPM</span><span class="metrica-valor">$8.44</span></li>
+                    </ul>
+                </div>
+                
+                <div class="widget-card">
+                    <h3>📈 Distribución Público</h3>
+                    <div class="graph-placeholder">
+                       <img src="Logos/logonav.png" alt="Gráfica Distribución">
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div id="adminPedidos" class="section">
+            <h2><i class="fas fa-clipboard-check"></i> Gestión de Pedidos y Pagos</h2>
+            <p style="color:#aaa; font-size:0.9em; margin-bottom:15px;">Administra el estatus de los pedidos y emite facturas simuladas.</p>
+            
+            <div style="background-color: #1e1e1e; padding: 20px; border-radius: 10px; border: 1px solid #333; overflow-x: auto;">
+                <table id="tablaPedidos">
+                    <thead>
+                        <tr>
+                            <th>No. Pedido</th>
+                            <th>Fecha</th>
+                            <th>Cliente</th>
+                            <th>Importe (Apartado)</th>
+                            <th>Estatus</th>
+                            <th>Factura (CFDI)</th> <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr id="row-1001">
+                            <td>#PED-1001</td>
+                            <td>08/12/2025</td>
+                            <td><strong>Alex P.</strong></td>
+                            <td>$15,400.00</td>
+                            <td><span class="status-badge status-pagado" id="status-1001">Pagado</span></td>
+                            <td>
+                                <button class="btn-action btn-invoice" onclick="descargarFactura('1001', 'Alex P.')">
+                                    <i class="fas fa-file-pdf"></i> XML/PDF
+                                </button>
+                            </td>
+                            <td>
+                                <button class="btn-action btn-proceed" onclick="cambiarEstado('1001', 'Enviado')">Proceder</button>
+                                <button class="btn-action btn-cancel" onclick="cambiarEstado('1001', 'Cancelado')">Cancelar</button>
+                            </td>
+                        </tr>
+
+                        <tr id="row-1002">
+                            <td>#PED-1002</td>
+                            <td>09/12/2025</td>
+                            <td><strong>Sara E.</strong></td>
+                            <td>$2,500.50</td>
+                            <td><span class="status-badge status-pendiente" id="status-1002">Pendiente</span></td>
+                            <td>
+                                <button class="btn-action btn-invoice" style="opacity:0.5; cursor:not-allowed;">
+                                    <i class="fas fa-lock"></i>
+                                </button>
+                            </td>
+                            <td>
+                                <button class="btn-action btn-proceed" onclick="cambiarEstado('1002', 'Pagado')">Validar Pago</button>
+                                <button class="btn-action btn-cancel" onclick="cambiarEstado('1002', 'Cancelado')">Cancelar</button>
+                            </td>
+                        </tr>
+
+                        <tr id="row-1003">
+                            <td>#PED-1003</td>
+                            <td>09/12/2025</td>
+                            <td><strong>Robin N.</strong></td>
+                            <td>$850.00</td>
+                            <td><span class="status-badge status-cancelado" id="status-1003">Cancelado</span></td>
+                            <td>
+                                <span style="color:#555;">N/A</span>
+                            </td>
+                            <td>
+                                <button class="btn-action" style="background:#444; color:#888;" disabled>Cerrado</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- HISTORIAL DE CLIENTE CON USUARIO-SOLO -->
+        <div id="carrito" class="section usuario-solo">
+            <h2><i class="fas fa-shopping-cart"></i> Carrito</h2>
+            
+            <div id="historial-compras"></div>
+        </div>
+        <!-- HISTORIAL DE CLIENTE CON USUARIO-SOLO -->
+        <div id="historial" class="section"><h2><i class="fas fa-history"></i> Historial</h2><ul id="listaHistorial"></ul></div>
+        
+        <div id="seguimiento" class="section">
+    <h2 style="color: white; border-bottom: 1px solid #444; padding-bottom: 10px;">
+        <i class="fas fa-route"></i> Seguimiento de Pedido
+    </h2>
+    
+    <div style="background-color: #252525; padding: 30px; border-radius: 8px; border: 1px solid #333; margin-top: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.5);">
+        
+        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #444; padding-bottom: 15px; margin-bottom: 20px; align-items: center;">
+            <div>
+                <span style="color: #888; font-size: 14px;">No. de Orden:</span>
+                <div style="color: white; font-size: 18px; font-weight: bold;">#PED-2025-001</div>
+            </div>
+            <div style="background: rgba(0, 110, 255, 0.2); color: #0088ff; padding: 5px 15px; border-radius: 20px; font-weight: bold; font-size: 12px; border: 1px solid #0088ff;">
+                EN PROCESO DE ENTREGA
+            </div>
+        </div>
+
+        <div style="display:flex; align-items:center; gap: 20px; margin-bottom: 40px;">
+             <div style="width: 80px; height: 60px; background: #111; border-radius: 5px; display:flex; align-items:center; justify-content:center; border: 1px solid #333;">
+                <i class="fas fa-car-side" style="color: #fff; font-size: 30px;"></i>
+             </div>
+             <div>
+                 <h3 style="margin: 0 0 5px 0; color: white; font-size: 20px;">Audi R8 Spyder V10</h3>
+                 <p style="margin: 0; color: #888; font-size: 14px;">Color: Gris Daytona Mate | Entrega en Sucursal Norte</p>
+             </div>
+        </div>
+        
+        <div style="position: relative; margin-top: 20px; padding: 0 20px;">
+            
+            <div style="position: absolute; top: 20px; left: 30px; right: 30px; height: 4px; background: #444; z-index: 0;"></div>
+            
+            <div style="position: absolute; top: 20px; left: 30px; width: 66%; height: 4px; background: rgb(0, 110, 255); z-index: 0; box-shadow: 0 0 10px rgb(0, 110, 255);"></div>
+
+            <div style="display: flex; justify-content: space-between; position: relative; z-index: 1;">
+
+                <div style="text-align: center; width: 80px;">
+                    <div style="width: 40px; height: 40px; background: rgb(0, 110, 255); border-radius: 50%; display:flex; align-items:center; justify-content:center; margin:0 auto; border: 4px solid #252525;">
+                        <i class="fas fa-file-invoice-dollar" style="color:white; font-size:14px;"></i>
+                    </div>
+                    <span style="font-size: 12px; color: #ccc; display:block; margin-top:10px;">Apartado</span>
+                </div>
+
+                <div style="text-align: center; width: 80px;">
+                    <div style="width: 40px; height: 40px; background: rgb(0, 110, 255); border-radius: 50%; display:flex; align-items:center; justify-content:center; margin:0 auto; border: 4px solid #252525;">
+                        <i class="fas fa-file-signature" style="color:white; font-size:14px;"></i>
+                    </div>
+                    <span style="font-size: 12px; color: #ccc; display:block; margin-top:10px;">Trámite</span>
+                </div>
+
+                <div style="text-align: center; width: 80px;">
+                    <div style="width: 40px; height: 40px; background: rgb(0, 110, 255); border-radius: 50%; display:flex; align-items:center; justify-content:center; margin:0 auto; border: 4px solid #252525; box-shadow: 0 0 15px rgb(0, 110, 255);">
+                        <i class="fas fa-tools" style="color:white; font-size:14px;"></i>
+                    </div>
+                    <span style="font-size: 12px; color: white; font-weight:bold; display:block; margin-top:10px;">Acondicionamiento</span>
+                </div>
+
+                <div style="text-align: center; width: 80px;">
+                    <div style="width: 40px; height: 40px; background: #444; border-radius: 50%; display:flex; align-items:center; justify-content:center; margin:0 auto; border: 4px solid #252525;">
+                        <i class="fas fa-key" style="color:#888; font-size:14px;"></i>
+                    </div>
+                    <span style="font-size: 12px; color: #666; display:block; margin-top:10px;">Entrega</span>
+                </div>
+
+            </div>
+        </div>
+
+        <div style="background: #1a1a1a; margin-top: 30px; padding: 15px; border-radius: 5px; text-align: center; border: 1px dashed #444;">
+            <p style="margin:0; color: #888; font-size: 13px;">Fecha estimada de entrega física:</p>
+            <p style="margin:5px 0 0 0; color: white; font-weight: bold;">14 de Diciembre, 2025</p>
+        </div>
+
+    </div>
+</div>
+
+        <div id="contacto" class="section"><h2>Contáctanos</h2><p>Email: Belcar@gmail.com</p></div>
+    </div>
+</div>
+
+<div id="modalEdicion" class="modal">
+    <div class="modal-content">
+        <h3 style="color:yellow;">Editar Auto</h3>
+        <input type="hidden" id="edit-id">
+        <label>Modelo:</label><input type="text" id="edit-modelo">
+        <label>Precio:</label><input type="number" id="edit-precio">
+        <label>Stock:</label><input type="number" id="edit-stock">
+        <div style="display:flex; gap:10px;">
+            <button onclick="guardarCambios()" style="flex:1;">Guardar</button>
+            <button onclick="cerrarModal()" style="flex:1; background:transparent; color:#aaa; border:1px solid #555;">Cancelar</button>
+        </div>
+    </div>
+</div>
+
+<script>
+  window.addEventListener('DOMContentLoaded', () => {
+      const usuario = JSON.parse(localStorage.getItem("usuarioLogueado"));
+      
+      // Verificación de seguridad
+      if (!usuario) { window.location.href = "login.html"; return; }
+
+      // Llenar datos del Header y Perfil
+      document.getElementById("navUsuario").textContent = usuario.usuario;
+      document.getElementById("perfilNombre").textContent = usuario.nombre; // Asegúrate que exista este ID en tu HTML
+      document.getElementById("perfilCorreo").textContent = usuario.correo;
+      document.getElementById("perfilUsuario").textContent = usuario.usuario;
+      
+      // Manejo seguro del Rol (si no tiene rol, asumimos cliente)
+      const rolUsuario = usuario.rol ? usuario.rol.toLowerCase() : 'cliente';
+      
+      if (document.getElementById("perfilRol")) {
+          document.getElementById("perfilRol").textContent = rolUsuario.toUpperCase();
+      }
+
+      // --- Lógica de Roles ---
+      if (rolUsuario === 'administrador') {
+          // MODO ADMIN
+          document.querySelectorAll('.usuario-solo').forEach(el => el.classList.add('hidden'));
+          document.querySelectorAll('.admin-solo').forEach(el => el.classList.remove('hidden'));
+          
+          mostrarSeccion('adminPanel'); // Panel por defecto para admin
+          
+          // Activar tab visualmente
+          const btnInv = document.getElementById('btnAdminInventario');
+          if(btnInv) btnInv.classList.add('active');
+          
+          cargarProductosAdmin();
+      } else {
+          // MODO CLIENTE
+          document.querySelectorAll('.admin-solo').forEach(el => el.classList.add('hidden'));
+          document.querySelectorAll('.usuario-solo').forEach(el => el.classList.remove('hidden'));
+          
+          // AQUÍ CARGAMOS EL CARRITO DEL CLIENTE
+          cargarListas(); 
+      }
+  });
+
+  // --- FUNCIONES VISUALES ---
+  function mostrarSeccion(id, event) {
+      // Ocultar todas las secciones
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      // Quitar clase active de todos los tabs
+      document.querySelectorAll('.tablink').forEach(t => t.classList.remove('active'));
+      
+      // Mostrar la deseada
+      const seccion = document.getElementById(id);
+      if (seccion) seccion.classList.add('active');
+      
+      // Activar el botón presionado
+      if(event) {
+          event.currentTarget.classList.add('active');
+      }
+  }
+
+  function toggleMenu() {
+      const menu = document.getElementById("submenuPerfil");
+      menu.style.display = (menu.style.display === "block") ? "none" : "block";
+  }
+
+  function cerrarSesion() {
+      localStorage.removeItem("usuarioLogueado");
+      window.location.href = "login.html";
+  }
+  
+  function cerrarModal() { 
+      const modal = document.getElementById('modalEdicion');
+      if(modal) modal.style.display = 'none'; 
+  }
+
+  // --- FUNCIÓN CLAVE: CARGAR DATOS DEL CLIENTE (CARRITO) ---
+  function cargarListas() {
+      // 1. Buscamos el contenedor en el HTML
+      const contenedor = document.getElementById('historial-compras');
+      
+      // Si no existe el div en el HTML, no hacemos nada para evitar errores
+      if (!contenedor) return; 
+
+      // 2. Leemos el carrito del localStorage
+      let compras = JSON.parse(localStorage.getItem('carritoBelcar')) || [];
+      
+      // 3. Limpiamos contenido anterior
+      contenedor.innerHTML = '';
+
+      // 4. Renderizamos
+      if(compras.length > 0) {
+          compras.forEach(auto => {
+              // tarjetita simple oscura para cada compra
+              const card = document.createElement('div');
+              card.style.background = "#1a1a1a";
+              card.style.padding = "15px";
+              card.style.marginBottom = "10px";
+              card.style.borderLeft = "4px solid #cc0000"; // Toque Audi rojo
+              card.style.color = "#fff";
+              
+              card.innerHTML = `
+                  <div style="display:flex; justify-content:space-between;">
+                      <strong>🚗 ${auto.nombre}</strong>
+                      <span style="color:#2ecc71;">Pendiente</span>
+                  </div>
+                  <div style="font-size:0.9em; color:#aaa; margin-top:5px;">
+                      Precio: $${parseInt(auto.precio).toLocaleString()} MXN
+                  </div>
+              `;
+              contenedor.appendChild(card);
+          });
+      } else {
+          contenedor.innerHTML = `
+            <div style="text-align:center; padding:20px; color:#666;">
+                <p>Tu carrito de compras está vacío.</p>
+                <a href="index.html" style="color:#cc0000;">Ir al catálogo</a>
+            </div>`;
+      }
+  }
+
+  // --- FUNCIONES ADMIN (INVENTARIO) ---
+  function cargarProductosAdmin() {
+      let productos = JSON.parse(localStorage.getItem('productos'));
+      if (!productos) {
+          productos = [
+              { id: 1, modelo: "Nissan GT-R", precio: 2500000, stock: 5 },
+              { id: 2, modelo: "Ferrari 488", precio: 4500000, stock: 2 },
+              { id: 3, modelo: "Ford Mustang", precio: 1200000, stock: 8 }
+          ];
+          localStorage.setItem('productos', JSON.stringify(productos));
+      }
+      
+      const tbody = document.querySelector("#tablaProductos tbody");
+      if (!tbody) return; // Protección por si no existe la tabla
+
+      tbody.innerHTML = "";
+      productos.forEach(p => {
+          tbody.innerHTML += `
+              <tr>
+                  <td style="color:white;">${p.modelo}</td>
+                  <td>$${parseInt(p.precio).toLocaleString()}</td>
+                  <td>
+                    <div class="stock-control" style="color:white;">
+                        <span>${p.stock}</span> units
+                    </div>
+                  </td>
+                  <td>
+                    <button onclick="abrirEdicion(${p.id})" style="background:#cc0000; border:none; color:white; padding:5px 10px; cursor:pointer;">
+                        Editar
+                    </button>
+                  </td>
+              </tr>`;
+      });
+  }
+  
+  function abrirEdicion(id) {
+      const productos = JSON.parse(localStorage.getItem('productos'));
+      const p = productos.find(prod => prod.id === id);
+      if(p) {
+        document.getElementById('edit-id').value = p.id;
+        document.getElementById('edit-modelo').value = p.modelo;
+        document.getElementById('edit-precio').value = p.precio;
+        document.getElementById('edit-stock').value = p.stock;
+        document.getElementById('modalEdicion').style.display = 'block';
+      }
+  }
+
+  function guardarCambios() {
+      const id = parseInt(document.getElementById('edit-id').value);
+      let productos = JSON.parse(localStorage.getItem('productos'));
+      const idx = productos.findIndex(p => p.id === id);
+      if (idx >= 0) {
+          productos[idx].modelo = document.getElementById('edit-modelo').value;
+          productos[idx].precio = document.getElementById('edit-precio').value;
+          productos[idx].stock = document.getElementById('edit-stock').value;
+          localStorage.setItem('productos', JSON.stringify(productos));
+          cargarProductosAdmin();
+          cerrarModal();
+      }
+  }
+  
+  function resetearProductos() { 
+      localStorage.removeItem('productos'); 
+      cargarProductosAdmin(); 
+  }
+
+  // --- FUNCIONES GESTIÓN DE PEDIDOS ---
+  function cambiarEstado(idPedido, nuevoEstado) {
+      const badge = document.getElementById('status-' + idPedido);
+      
+      if(nuevoEstado === 'Pagado' || nuevoEstado === 'Enviado') {
+          badge.className = 'status-badge status-pagado';
+          badge.innerText = nuevoEstado;
+          alert(`✅ Pedido #${idPedido} actualizado a: ${nuevoEstado}`);
+          
+          // Si validamos el pago de Sara E., habilitamos visualmente su factura (simulación)
+          if(idPedido === '1002' && nuevoEstado === 'Pagado') {
+             const fila = document.getElementById('row-1002');
+             const btnFactura = fila.cells[5].querySelector('button');
+             btnFactura.style.opacity = '1';
+             btnFactura.style.cursor = 'pointer';
+             btnFactura.innerHTML = '<i class="fas fa-file-pdf"></i> XML/PDF';
+             btnFactura.setAttribute('onclick', "descargarFactura('1002', 'Sara E.')");
+          }
+
+      } else if (nuevoEstado === 'Cancelado') {
+          badge.className = 'status-badge status-cancelado';
+          badge.innerText = 'Cancelado';
+          alert(`❌ Pedido #${idPedido} ha sido CANCELADO.`);
+      }
+  }
+
+  function descargarFactura(id, cliente) {
+      alert(`📄 Generando Factura Electrónica (CFDI 4.0)\n\nCliente: ${cliente}\nFolio Fiscal: BEL-2025-${id}\n\n(Descarga simulada iniciada...)`);
+  }
+</script>
+
+</body>
+</html>

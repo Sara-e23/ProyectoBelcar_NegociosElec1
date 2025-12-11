@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+      <link rel="stylesheet" href="Css.css">
+    <meta charset="UTF-8">
+    <title>Belcar - Menú</title>
+    <link rel="stylesheet" href="css/style_index.css">
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #000;
+      color: white;
+    }
+
+    /* Navbar */
+    .top-bar {
+      background-color: #111;
+      padding: 15px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.8em;
+      font-weight: bold;
+      color: rgb(255, 0, 0);
+    }
+
+    .menu {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .menu a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+
+    .menu a:hover {
+      color: #4c94b6;
+    }
+
+    .search-container {
+      display: flex;
+      align-items: center;
+      margin-left: auto;
+    }
+
+    .search-container input {
+      padding: 8px 10px;
+      border-radius: 5px 0 0 5px;
+      border: none;
+      outline: none;
+      font-size: 0.95em;
+    }
+
+
+    .icons {
+      display: flex;
+      gap: 15px;
+      margin-left: 20px;
+      font-size: 1.2em;
+    }
+
+    .icons i {
+      color: rgb(255, 0, 0);
+      cursor: pointer;
+    }
+
+    .icons i:hover {
+      color: #24fb41;
+    }
+                .cotizar-container {
+            text-align: center;
+            margin: 50px 0 20px 0;
+        }
+
+        .btn-cotizar {
+            display: inline-block;
+            background-color: rgb(255, 0, 0);
+            color: white;
+            padding: 15px 50px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 0, 0, 0.3);
+            border: 2px solid rgb(255, 0, 0);
+        }
+
+        .btn-cotizar:hover {
+            background-color: transparent;
+            color: rgb(255, 0, 0);
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(255, 0, 0, 0.5);
+        }
+        /* --- 1. ESTILOS GENERALES --- */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Helvetica, Arial, sans-serif;
+            background-color: #0e1116; /* Fondo oscuro */
+            color: #ffffff;
+            line-height: 1.5;
+        }
+
+        /* Contenedor central para alinear todo el contenido */
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        /* --- 2. SECCIÓN SUPERIOR (Texto y VIDEO) --- */
+        .header-section {
+            text-align: center;
+            margin-bottom: 60px; /* Espacio antes de la siguiente sección */
+        }
+
+        .header-section h1 {
+            font-weight: 400;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            letter-spacing: 0.5px;
+        }
+
+        .description {
+            color: #b0b3b8; /* Gris claro */
+            font-size: 1rem;
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 0 auto 50px auto; /* Centrado y con margen abajo */
+            text-align: justify;
+            text-align-last: center;
+        }
+
+        .video-container {
+            position: relative;
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        .hero-video {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* --- 3. SECCIÓN INFERIOR (Imagen con texto superpuesto) --- */
+        .feature-card {
+            position: relative; 
+            max-width: 1200px;
+            margin: 5 auto; /* Margen superior e inferior para separarlo */
+            overflow: hidden;
+            border-radius: 4px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4); /* Sombra también aquí */
+        }
+
+        .feature-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            filter: brightness(0.9);
+            transition: transform 0.5s ease;
+        }
+
+        .feature-card:hover .feature-image {
+            transform: scale(1.02);
+        }
+
+        .overlay-gradient {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 150px;
+            background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 100%);
+            pointer-events: none;
+        }
+
+        .overlay-text {
+            position: absolute;
+            bottom: 30px;
+            left: 30px;
+            color: #ffffff;
+            font-size: 2.5rem;
+            font-weight: 600;
+            margin: 0;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+            z-index: 2;
+        }
+
+        /* --- 4. NUEVA SECCIÓN: IMAGEN CON TEXTO LATERAL --- */
+        .side-by-side-section {
+            display: flex; /* Habilitar Flexbox */
+            align-items: center; /* Centrar verticalmente los elementos */
+            gap: 40px; /* Espacio entre el texto y la imagen */
+            margin: 80px auto; /* Margen para separarlo de otras secciones */
+            max-width: 1400px;
+            padding: 40px;
+            background-color: #1a1e24; /* Un color de fondo ligeramente más claro para esta sección */
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .side-by-side-content {
+            flex: 1; /* Permite que el contenido tome el espacio disponible */
+            padding-right: 20px; /* Un poco de espacio extra a la derecha del texto */
+        }
+
+        .side-by-side-content h2 {
+            font-size: 2rem;
+            font-weight: 500;
+            margin-bottom: 15px;
+            color: #c01c1c; /* Un color azul para el título, como en la marca */
+        }
+
+        .side-by-side-content p {
+            font-size: 0.95rem;
+            color: #e0e0e0;
+            line-height: 1.7;
+            text-align: justify;
+        }
+
+        .side-by-side-image-wrapper {
+            flex: 1; /* Permite que la imagen tome el espacio disponible */
+            max-width: 42%; /* La imagen no tomará más de la mitad del ancho del contenedor */
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+            transition: transform 0.3s ease;
+        }
+
+        .side-by-side-image-wrapper:hover {
+            transform: translateY(-5px); /* Efecto sutil al pasar el mouse */
+        }
+
+        .side-by-side-image {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Responsive: Pilas los elementos en pantallas pequeñas */
+        @media (max-width: 768px) {
+            .side-by-side-section {
+                flex-direction: column; /* Cambia a columna en pantallas pequeñas */
+                text-align: center;
+                padding: 30px;
+            }
+            .side-by-side-content {
+                padding-right: 0;
+                margin-bottom: 30px;
+            }
+            .side-by-side-image-wrapper {
+                max-width: 100%; /* La imagen ocupa todo el ancho */
+            }
+            .overlay-text {
+                font-size: 1.8rem; /* Ajusta el tamaño del texto superpuesto */
+                bottom: 15px;
+                left: 15px;
+            }
+            .header-section h1 {
+                font-size: 2rem;
+            }
+        }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+<nav>
+  <a href="index.html" class="logo">
+    <img src="Logos/logonav.png" alt="Belcar" style="height: 50px; width: auto;">
+  </a>
+
+  <div class="menu">
+    <div class="dropdown">
+      <a href="#">Marcas de Autos</a>
+      <div class="dropdown-content">
+        <a href="Audi.html">Audi</a>
+        <a href="Adidas.html">Porsche</a>
+        <a href="Puma.html">Ford</a>
+        <a href="Crocs.html">BMW</a>
+      </div>
+    </div>
+    <div class="dropdown">
+      <a href="#">Novedades</a>
+      <div class="dropdown-content">
+        <a href="paginaC.html">Modelos recientes</a>
+        <a href="paginaC.html">Ediciones exclusivas</a>
+      </div>
+    </div>
+    <div class="dropdown">
+      <a href="#">Accesorios</a>
+      <div class="dropdown-content">
+        <a href="paginaC.html">Refacciones</a>
+        <a href="paginaC.html">Servicios</a>
+      </div>
+    </div>
+    <div class="dropdown">
+      <a href="#">Promociones</a>
+      <div class="dropdown-content">
+        <a href="paginaC.html">Bonos de descuento</a>
+        <a href="paginaC.html">Liquidación</a>
+      </div>
+    </div>
+    <div class="dropdown">
+      <a href="Contactanos.html">Contáctanos 📞</a>
+    </div>
+  </div>
+
+  <!-- 🚀 DOCUMENTACIÓN SEPARADA A LA DERECHA -->
+  <div class="dropdown" style="margin-right: 30px;">
+    <a href="#">📄</a>
+    <div class="dropdown-content">
+      <a href="tecnologia.html">Tipo de tecnología</a>
+      <a href="disponibilidad.html">Disponibilidad</a>
+      <a href="infraestructura.html">Infraestructura</a>
+    </div>
+  </div>
+
+  <div class="perfil">
+    <a href="#" class="tablink" onclick="mostrarSeccion('carrito', event)">🛒</a>
+    <i onclick="window.location.href='Usuario.html'" title="Perfil">👤</i>
+  </div>
+</nav>
+
+  <div class="perfil" style="position: relative;">
+    <div id="menuPerfil" style="cursor: pointer; display: none;" onclick="toggleMenu()">👤</div>
+    <a id="btnLogin" href="login.html" style="color: rgb(255, 140, 0); display: none; text-decoration: none;">🔐 Iniciar sesión</a>
+    <div id="submenuPerfil" style="display: none; position: absolute; right: 0; top: 30px; background-color: #222; border: 1px solid #444; border-radius: 5px; padding: 8px 0; min-width: 150px; box-shadow: 0 2px 8px rgba(0,0,0,0.3); z-index: 1000;">
+      <a href="Usuario.html" style="display: block; padding: 10px 20px; color: white; text-decoration: none;">👤 Perfil</a>
+      <a href="#" onclick="cerrarSesion()" style="display: block; padding: 10px 20px; color: red; text-decoration: none;">🔓 Cerrar sesión</a>
+    </div>
+  </div>
+</nav>
+   <div class="main-container">
+        
+        <div class="feature-card">
+            <div class="overlay-gradient"></div>
+            
+            <img src="E-tron/E-tronCarretera.jpg" alt="e-tron GT quattro" class="feature-image">
+            
+            <h2 class="overlay-text">e-tron GT quattro </h2>
+        </div>
+                <div class="header-section">
+          <br /><br /> <br /><br /> <h1>Bienvenido, piloto</h1>
+            
+            <p class="description">
+            La atmósfera deportiva del Audi e-tron GT quattro te transporta a un puesto de conducción especialmente deportivo en el que todo está orientado hacia el conductor. <br /><br />
+            El volante con contorno deportivo cuenta con calefacción y levas de cambio. Los asientos deportivos plus con ajuste eléctrico y función de memoria para el asiento 
+            del conductor ofrecen un confort óptimo y un apoyo lateral excelente incluso en curvas rápidas.<br /><br />
+             La amplia pantalla de 12,3 pulgadas del Audi virtual cockpit plus te ofrece todos los datos que necesitas de un
+              vistazo, incluyendo información del estado de la carga, la temperatura de la batería o la capacidad de carga máxima
+            </p>
+
+            <div class="video-container">
+                <video class="hero-video" autoplay loop muted playsinline poster="https://images.unsplash.com/photo-1549419137-b6a1e3b62450?q=80&w=1000&auto=format&fit=crop">
+                    <source src="E-tron/Interior.mp4" type="video/mp4">
+                </video>
+            </div>
+        </div>
+        <div class="side-by-side-section">
+            <div class="side-by-side-content">
+                <h2>Deportividad realzada</h2>
+                <p>
+La pintura en rojo Progresivo metalizado9 expresa especialmente bien el 
+diseño deportivo de estilo Gran Turismo del Audi e-tron GT quattro con silueta plana y batalla larga.  <br /><br />
+La dirección deportiva delantera con desmultiplicación directa2 aumenta el disfrute al volante ofreciendo 
+una dirección precisa y un ángulo de giro del volante acortado. Además, la dirección en las cuatro ruedas9 supone una mejora adicional de la agilidad 
+del Audi e-tron GT quattro.
+
+
+
+
+                </p>
+            </div>
+            <div class="side-by-side-image-wrapper">
+                <img src="E-tron/E-tronFrente.jpg" alt="Interior Audi S5" class="side-by-side-image">
+            </div>
+        </div>
+
+        <div class="header-section">
+            <h1>Emociones electrizantes</h1>
+            
+            <p class="description">
+                   Siente la impresionante 
+                   aceleración del Audi e-tron 
+                   GT quattro y convierte cada día en una experiencia emocionante. 
+                   Con una impresionante autonomía de hasta 622 kilómetros2 y una aceleración de 0 a 100 km/h de apenas 4 segundos4, el Audi e-tron GT
+                    quattro es mucho más de lo que siempre deseaste.
+
+            </p>
+
+            <div class="video-container">
+                <video class="hero-video" autoplay loop muted playsinline poster="https://images.unsplash.com/photo-1549419137-b6a1e3b62450?q=80&w=1000&auto=format&fit=crop">
+                    <source src="E-tron/GT.mp4" type="video/mp4">
+                </video>
+            </div>
+                        <div class="cotizar-container">
+                <a href="cotizar.html" class="btn-cotizar">Cotizar</a>
+            </div>
+        </div>
+
+
+    </div>
+
+    </div>
+
+  <!-- FOOTER -->
+<footer style="text-align: center; padding: 20px; background-color: #111; color: #aaa;"> 
+  <a href="aviso_privacidad.html" style="color: #aaa; text-decoration: none;">Aviso de Privacidad</a> | 
+  <a href="politicas.html" style="color: #aaa; text-decoration: none;">Políticas</a> 
+</footer>
+</body>
+</html>

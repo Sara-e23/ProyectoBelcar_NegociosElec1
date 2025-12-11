@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Depósito en Cajero | Belcar</title>
+    <style>
+        body { font-family: sans-serif; background: #333; color: white; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .ticket { background: white; color: black; padding: 30px; width: 300px; font-family: 'Courier New', monospace; text-align: center; margin-right: 20px; }
+        .instructions { max-width: 400px; }
+        .barcode { height: 50px; background: repeating-linear-gradient(90deg, #000, #000 2px, #fff 2px, #fff 4px); margin: 20px 0; }
+        .btn-finish { background: #007bff; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; display: inline-block; margin-top: 20px;}
+    </style>
+</head>
+<body>
+    <div class="ticket">
+        <h3>FICHA DE DEPÓSITO</h3>
+        <p>BELCAR MOTORS</p>
+        <hr>
+        <p align="left">REFERENCIA:<br><strong>8829-1928-1120</strong></p>
+        <p align="left">CONVENIO:<br><strong>99182</strong></p>
+        <p align="left">MONTO:<br><strong>$5,000.00 MXN</strong></p>
+        <div class="barcode"></div>
+        <p style="font-size: 10px;">Válido por 24 horas</p>
+    </div>
+
+    <div class="instructions">
+        <h2>Instrucciones</h2>
+        <p>1. Acude a cualquier cajero automático o ventanilla bancaria.</p>
+        <p>2. Selecciona "Pago de Servicios" e ingresa el número de convenio.</p>
+        <p>3. Guarda tu comprobante.</p>
+        <p style="color: #aaa; font-style: italic; font-size: 0.9em;">
+            Nota: Para completar este pago debes acudir a un cajero automático. Este proceso se simula en este sitio.
+        </p>
+        <p style="font-size: 11px; color: #999; text-align: left; margin-top: 10px;">
+                <a href="garantias.html" style="font-size: 10px; color: rgb(6, 131, 2);">GARANTÍA</a>
+            </p>
+        <a href="confirmacion.html" class="btn-finish">He realizado el depósito</a>
+        <br><br>
+        <a href="metodos.html" style="color: white;">Regresar</a>
+    </div>
+</body>
+</html>

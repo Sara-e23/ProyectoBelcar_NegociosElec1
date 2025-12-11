@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boutique & Extras | Belcar</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #fff;
+            color: #333;
+        }
+
+        header {
+            background-color: #111;
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        h2 { margin-bottom: 10px; }
+        p.subtitle { color: #666; margin-bottom: 40px; }
+
+        /* GRID DE MICROPAGOS */
+        .micro-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .micro-card {
+            border: 1px solid #eee;
+            border-radius: 10px;
+            padding: 20px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            background: #fff;
+        }
+
+        .micro-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .icon-product { font-size: 50px; margin-bottom: 15px; display: block; }
+        
+        .price-tag {
+            background-color: #007bff;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 14px;
+            font-weight: bold;
+            display: inline-block;
+            margin: 10px 0;
+        }
+
+        .btn-buy-micro {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            background-color: #333;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        .btn-buy-micro:hover { background-color: #000; }
+
+        /* Estilos diferenciados para tipos de micropago */
+        .digital { border-top: 4px solid #007bff; } /* Azul para digital */
+        .physic { border-top: 4px solid #28a745; }  /* Verde para físico */
+        .donate { border-top: 4px solid #e83e8c; }  /* Rosa para donación */
+
+        .back-link { margin-top: 50px; display: inline-block; color: #555; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>BELCAR BOUTIQUE</h1>
+        <p>Pequeños detalles que hacen la diferencia</p>
+    </header>
+
+    <div class="container">
+        
+        <h2>Accesorios y Digitales</h2>
+        <p class="subtitle">Complementa tu experiencia Belcar con estos artículos exclusivos de bajo costo.</p>
+
+        <div class="micro-grid">
+
+            <div class="micro-card digital">
+                <span class="icon-product">📱</span>
+                <h3>Pack Wallpapers 8K</h3>
+                <p>Colección de 10 fondos de pantalla exclusivos.</p>
+                <select name="modelo">
+                    <option value="" disabled selected>Selecciona un modelo</option>
+                    <option value="r8">Audi R8 Spyder V10</option>
+                    <option value="rs-etron">Audi RS e-tron GT</option>
+                    <option value="a3">Equipo oficial Audi Fórmula 1®</option>
+                    <option value="q8">Audi Q8</option>
+                </select>
+                <br>
+                <div class="price-tag">$10.00 MXN</div>
+                <a href="pago-mone-micro.html" class="btn-buy-micro">Pagar con Monedero</a>
+            </div>
+
+            <div class="micro-card physic">
+                <span class="icon-product">🌲</span>
+                <h3>Aroma "New Car"</h3>
+                <p>Aromatizante oficial Belcar. Se entrega en tu próxima visita a la agencia.</p>
+                <div class="price-tag">$50.00 MXN</div>
+                <a href="pago-mone-micro.html" class="btn-buy-micro">Pagar con Monedero</a>
+            </div>
+
+            <div class="micro-card donate">
+                <span class="icon-product">🌱</span>
+                <h3>Iniciativa Verde</h3>
+                <p>Dona para plantar un árbol y compensar la huella de carbono de tu visita.</p>
+                <div class="price-tag">$20.00 MXN</div>
+                <a href="pago-mone-micro.html" class="btn-buy-micro">Donar con Monedero</a>
+            </div>
+
+        </div>
+
+        <p style="margin-top: 40px; font-size: 12px; color: #999;">
+            * Los micropagos se procesan de forma inmediata.
+        </p>
+
+        <a href="index.html" class="back-link">← Volver al inicio</a>
+
+    </div>
+
+</body>
+</html>

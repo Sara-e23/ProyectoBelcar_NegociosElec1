@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Belcar - Premium Auto Dealer</title>
+    <link rel="stylesheet" href="Css.css"> 
+    <link rel="stylesheet" href="css/style_index.css">
+
+    <style>
+        /* =========================================
+           ESTILOS BASE (TEMA AUDI - DARK MODE)
+           ========================================= */
+        body { 
+            margin: 0; padding: 0; 
+            font-family: 'Segoe UI', system-ui, sans-serif; 
+            background-color: #050505; /* Negro profundo */
+            color: #e0e0e0; /* Texto gris claro */
+        }
+        a { text-decoration: none; transition: all 0.3s; }
+        ul { list-style: none; padding: 0; }
+        
+        /* Acentos de color inspirados en Audi */
+        :root {
+            --audi-red: #bb0a30;
+            --audi-black: #000000;
+            --audi-dark-grey: #1a1a1a;
+            --audi-light-grey: #b0b0b0;
+            --accent-blue: #00509d; /* Detalle tecnológico */
+        }
+
+        /* =========================================
+           1. NAVBAR (STICKY + ESTILO)
+           ========================================= */
+        nav {
+            background-color: rgba(0, 0, 0, 0.95); /* Casi negro, un poco transparente */
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 30px; height: 70px; 
+            border-bottom: 2px solid var(--audi-red);
+            /* Lógica Sticky */
+            position: sticky; top: 0; z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+        
+        .logo { font-size: 1.5rem; font-weight: bold; color: white; letter-spacing: 2px; }
+        
+        .menu { display: flex; gap: 25px; align-items: center; }
+        .menu a { color: #fff; font-weight: 500; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.5px; }
+        .menu a:hover { color: var(--audi-red); }
+
+        /* Dropdowns */
+        .dropdown { position: relative; display: inline-block; }
+        .dropdown-content {
+            display: none; position: absolute; background-color: var(--audi-dark-grey); 
+            min-width: 180px; box-shadow: 0px 8px 16px rgba(0,0,0,0.8); z-index: 100; 
+            border-top: 2px solid var(--audi-red); top: 100%; left: 0;
+        }
+        .dropdown-content a { color: #e0e0e0; padding: 12px 16px; display: block; border-bottom: 1px solid #333; text-transform: none; }
+        .dropdown-content a:hover { background-color: #333; color: white; }
+        .dropdown:hover .dropdown-content { display: block; }
+
+        /* Iconos Perfil/Carrito */
+        .perfil { display: flex; align-items: center; gap: 20px; color: white; cursor: pointer; }
+        .cart-icon-container { position: relative; }
+        .cart-count { 
+            position: absolute; top: -8px; right: -8px; background: var(--accent-blue); color: white; 
+            border-radius: 50%; font-size: 10px; width: 18px; height: 18px; 
+            display: flex; justify-content: center; align-items: center; font-weight: bold;
+        }
+
+        /* Menú Hamburguesa (Nuevo) */
+        .hamburger-icon { font-size: 1.5rem; cursor: pointer; margin-left: 10px; color: var(--audi-light-grey); }
+        .hamburger-menu {
+            display: none; position: absolute; top: 70px; right: 80px; 
+            background: var(--audi-dark-grey); width: 200px; 
+            border: 1px solid #333; box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        }
+        .hamburger-menu a { display: block; padding: 10px 15px; color: #fff; border-bottom: 1px solid #333; font-size: 0.9rem; }
+        .hamburger-menu a:hover { background: #333; color: var(--audi-red); }
+
+        /* =========================================
+           2. MODAL COOKIES (ACTUALIZADO)
+           ========================================= */
+        #modal-fondo {
+            display: none; /* Oculto por defecto */
+            position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; 
+            background-color: rgba(0,0,0,0.8); backdrop-filter: blur(5px);
+        }
+        .modal-contenido {
+          /* POSICIONAMIENTO CENTRADO */
+          position: absolute; top: 50%; left: 50%; 
+          transform: translate(-50%, -50%); /* Esto asegura el centro exacto */
+          margin: 0; /* Quitamos el margen antiguo */
+          /* SCROLL Y TAMAÑO */
+          width: 80%; max-width: 600px;
+          max-height: 80vh; /* Ocupará máximo el 80% de la altura de la pantalla */
+          overflow-y: auto; /* Agrega scroll si el texto es muy largo */
+          /* ESTILO VISUAL (IGUAL QUE ANTES) */
+          background-color: #1a1a1a; padding: 30px; border: 1px solid var(--audi-red); color: white;
+          border-radius: 8px; box-shadow: 0 0 20px rgba(187, 10, 48, 0.3);
+        }
+        .cerrar-modal { color: #aaa; float: right; font-size: 28px; font-weight: bold; cursor: pointer; }
+        .cerrar-modal:hover { color: white; }
+        .modal-contenido h3 { color: var(--audi-red); border-bottom: 1px solid #333; padding-bottom: 10px; }
+        .modal-contenido li { font-weight: bold; color: var(--accent-blue); margin-top: 10px; }
+        .modal-contenido p { color: #ccc; font-size: 0.95rem; margin-bottom: 5px; }
+
+        /* Banner inferior simple */
+        .cookie-bar {
+            position: fixed; bottom: 0; width: 100%; background: #111; padding: 15px; 
+            border-top: 1px solid var(--audi-red); display: flex; justify-content: center; align-items: center; gap: 20px; z-index: 1500;
+        }
+        .btn-cookie { background: var(--accent-blue); border: none; padding: 8px 20px; color: white; cursor: pointer; border-radius: 4px; }
+        .link-cookie { color: var(--audi-light-grey); text-decoration: underline; cursor: pointer; font-size: 0.9rem; }
+
+        /* =========================================
+           3. HERO Y CARRUSEL
+           ========================================= */
+        .centrado { text-align: center; margin: 40px 0; }
+        .centrado h2 { color: #fff; font-size: 2.2rem; text-transform: uppercase; letter-spacing: 2px; }
+        
+        .carrusel { display: flex; justify-content: center; margin-bottom: 30px; position: relative; }
+        #imagenCarrusel { 
+            max-width: 90%; height: auto; border-radius: 5px; 
+            box-shadow: 0 0 30px rgba(0,0,0,0.8); border: 1px solid #333;
+        }
+
+        .comprar {
+            background-color: transparent; color: white; padding: 12px 30px; font-size: 1.1rem; 
+            border: 2px solid var(--audi-red); border-radius: 0; cursor: pointer; 
+            text-transform: uppercase; font-weight: bold; transition: 0.3s;
+        }
+        .comprar:hover { background-color: var(--audi-red); box-shadow: 0 0 15px var(--audi-red); }
+
+        /* =========================================
+           4. PRODUCTOS (ESTILO DARK CARDS)
+           ========================================= */
+        .productos { display: flex; justify-content: center; flex-wrap: wrap; gap: 30px; padding: 20px; }
+        .producto {
+            background: #121212; border: 1px solid #333; border-radius: 8px; padding: 20px; width: 300px;
+            text-align: center; transition: transform 0.3s; position: relative; overflow: hidden;
+        }
+        .producto:hover { transform: translateY(-5px); border-color: var(--accent-blue); }
+        .producto img { width: 100%; border-radius: 4px; height: 180px; object-fit: cover; margin-bottom: 15px; }
+        .producto h3 { font-size: 1.1rem; color: #fff; margin: 10px 0; font-weight: 400; }
+        .producto p { color: var(--accent-blue); font-weight: bold; font-size: 1.2rem; margin: 5px 0; }
+        
+        .btn-add-cart {
+            background-color: #eee; color: black; width: 100%; padding: 10px; border: none; 
+            cursor: pointer; margin-top: 15px; font-weight: bold; text-transform: uppercase; font-size: 0.8rem;
+        }
+        .btn-add-cart:hover { background-color: var(--audi-red); color: white; }
+
+        /* =========================================
+           5. INFO CARDS (TIPO AUDI)
+           ========================================= */
+        .info-section {
+            background-color: #0a0a0a; display: flex; justify-content: center; gap: 25px; padding: 80px 20px; flex-wrap: wrap;
+        }
+        .info-card {
+            background-color: #161616; border-radius: 4px; padding: 30px; width: 320px;
+            color: #ddd; border-top: 3px solid var(--audi-red);
+        }
+        .info-card h3 { color: #fff; margin-top: 0; font-size: 1.3rem; margin-bottom: 20px; }
+        .info-card p, .info-card li { font-size: 0.9rem; line-height: 1.6; color: #aaa; }
+        .info-card ul li::before { content: "■ "; color: var(--audi-red); font-size: 0.8rem; margin-right: 5px; }
+
+        /* =========================================
+           6. SYSTEM STATUS (STRIP PROFESIONAL)
+           ========================================= */
+        .telemetry-strip {
+            background: #000; border-top: 1px solid #333; padding: 15px 40px;
+            display: flex; justify-content: space-between; align-items: center;
+            font-family: 'Courier New', monospace; font-size: 0.8rem; color: #666;
+        }
+        .status-item { display: flex; align-items: center; gap: 10px; }
+        .dot { height: 8px; width: 8px; border-radius: 50%; display: inline-block; }
+        .green { background-color: #39ff14; box-shadow: 0 0 5px #39ff14; }
+        .yellow { background-color: #ffcc00; }
+
+        /* =========================================
+           7. FOOTER
+           ========================================= */
+        footer {
+            background-color: #080808; color: #777; padding: 50px 20px 20px;
+            border-top: 1px solid var(--audi-red);
+        }
+        .footer-container {
+            max-width: 1200px; margin: 0 auto; display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px;
+        }
+        .footer-col h4 { color: #fff; margin-bottom: 20px; letter-spacing: 1px; font-size: 0.9rem; }
+        .footer-col a { color: #777; font-size: 0.85rem; display: block; margin-bottom: 8px; }
+        .footer-col a:hover { color: white; }
+        .footer-bottom { text-align: center; margin-top: 40px; border-top: 1px solid #222; padding-top: 20px; font-size: 0.75rem; }
+
+        /* =========================================
+           8. MODAL DEL CARRITO
+           ========================================= */
+        #modal-carrito {
+            display: none; position: fixed; top: 80px; right: 20px; 
+            background: #1a1a1a; width: 340px; padding: 25px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.9); z-index: 2000; border-radius: 4px;
+            border: 1px solid #333; color: white;
+        }
+        #lista-carrito li { 
+            display: flex; justify-content: space-between; border-bottom: 1px solid #333; 
+            padding: 10px 0; font-size: 0.9rem; 
+        }
+        .btn-checkout { background: var(--audi-red); color: white; border: none; width: 100%; padding: 12px; font-weight: bold; cursor: pointer; margin-top: 15px; }
+        .btn-checkout:hover { background: #900; }
+        .btn-more-info { 
+            background: transparent; color: #fff; border: 1px solid #555; width: 100%; 
+            padding: 8px; cursor: pointer; margin-top: 10px; font-size: 0.8rem; 
+        }
+        .btn-more-info:hover { border-color: white; }
+
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <a href="index.html" class="logo">BELCAR</a>
+
+    <div class="menu">
+        <div class="dropdown">
+            <a href="#">Marcas ▾</a>
+            <div class="dropdown-content">
+                <a href="Audi.html">Audi</a>
+                <a href="Porshe.html">Porsche</a>
+                <a href="Ford.html">Ford</a>
+                <a href="Crocs.html">BMW</a>
+            </div>
+        </div>
+        <div class="dropdown">
+            <a href="#">Novedades ▾</a>
+            <div class="dropdown-content">
+                <a href="paginaC.html">Modelos 2025</a>
+                <a href="paginaC.html">Exclusivos</a>
+            </div>
+        </div>
+        <div class="dropdown">
+            <a href="#">Accesorios ▾</a>
+            <div class="dropdown-content">
+                <a href="micropago.html">Boutique</a>
+                <a href="#">Refacciones</a>
+            </div>
+        </div>
+        <div class="dropdown">
+            <a href="#">Promociones ▾</a>
+            <div class="dropdown-content">
+                <a href="#">Bonos</a>
+                <a href="#">Liquidación</a>
+            </div>
+        </div>
+        <a href="Contactanos.html">Contáctanos 📞</a>
+        
+        <div class="dropdown">
+            <span class="hamburger-icon" onclick="toggleHamburger()">☰</span>
+            <div id="hamburgerMenu" class="hamburger-menu">
+                <a href="tecnologia.html">Tipo de tecnología</a>
+                <a href="disponibilidad.html">Disponibilidad</a>
+                <a href="infraestructura.html">Infraestructura</a>
+                <a href="estatus.html">Estatus del Sistema</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="perfil">
+        <div class="cart-icon-container" onclick="toggleCarrito()">
+            🛒 <span id="contador-carrito" class="cart-count">0</span>
+        </div>
+        <div onclick="togglePerfil()">👤</div>
+        <div id="submenuPerfil" style="display: none; position: absolute; right: 20px; top: 60px; background: #222; border: 1px solid #444; padding: 10px;">
+            <a href="login.html" style="display:block; color:var(--accent-blue); padding:5px;">Iniciar sesión</a>
+            <a href="Usuario.html" style="display:block; color:white; padding:5px;">Ver Perfil</a>
+        </div>
+    </div>
+</nav>
+
+<div id="modal-carrito">
+    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #333; padding-bottom: 10px;">
+        <h3 style="margin:0;">Tu Carrito</h3>
+        <button onclick="toggleCarrito()" style="background:none; border:none; color:#666; cursor:pointer; font-size:1.2rem;">✖</button>
+    </div>
+    <ul id="lista-carrito" style="margin-top: 15px;">
+        </ul>
+    <p style="text-align: right; font-weight: bold; margin-top: 15px; color: var(--accent-blue);">Total: <span id="total-carrito">$0 MXN</span></p>
+    
+    <button class="btn-checkout" onclick="irAPagar()">Proceder al apartado</button>
+    <button class="btn-more-info" onclick="window.location.href='catalogo.html'">Más información / Ver Catálogo</button>
+</div>
+
+<section>
+    <div class="centrado" style="margin-top: 80px;">
+        <h2>Próximo Lanzamiento</h2>
+    </div>
+    <div class="carrusel">
+        <img id="imagenCarrusel" src="R8Spyder/R8Tracero.jpg" alt="Audi R8 Spyder">
+    </div>
+    <div class="centrado">
+        <h2 style="font-size: 1.5rem; color: #bbb;">Edición Limitada Carbon Black</h2>
+        <br>
+        <button class="comprar" onclick="window.location.href='R8Spyder.html'">¡Descubre más!</button>
+    </div>
+</section>
+
+<section>
+    <div class="centrado">
+        <h2 style="border-bottom: 2px solid var(--audi-red); display: inline-block; padding-bottom: 10px;">Catálogo 2025</h2>
+    </div>
+    <div class="productos">
+        <div class="producto">
+            <a href="Audi Fórmula 1.html"><img src="AudiFórmula1/F1Lateral.jpg" alt="Audi F1"></a>
+            <h3>Audi F1 Team Official</h3>
+            <p>$5,000,000</p>
+            <button class="btn-add-cart" onclick="agregarAlCarrito('Audi F1 Team', 5000000)">Agregar al Carrito</button>
+        </div>
+        <div class="producto">
+            <a href="E-tron.html"><img src="E-tron/E-tronCarretera.jpg" alt="e-tron GT"></a>
+            <h3>Audi e-tron GT RS</h3>
+            <p>$2,800,000</p>
+            <button class="btn-add-cart" onclick="agregarAlCarrito('Audi e-tron GT', 2800000)">Agregar al Carrito</button>
+        </div>
+        <div class="producto">
+            <a href="911_GT3.html"><img src="Porshe/GT3Lateral2.jpg" alt="Porsche GT3"></a>
+            <h3>Porsche 911 GT3</h3>
+            <p>$3,900,000</p>
+            <button class="btn-add-cart" onclick="agregarAlCarrito('Porsche 911 GT3', 3900000)">Agregar al Carrito</button>
+        </div>
+    </div>
+</section>
+
+<section style="background-color: #0e0e0e; padding: 40px 20px; text-align: center; border-top: 1px solid #222;">
+    <h3 style="margin-bottom: 30px; color: #fff;">Métodos de Pago Aceptados</h3>
+    <div style="display: flex; justify-content: center; gap: 40px; flex-wrap: wrap;">
+        <div style="color: #888;">💵 Efectivo (Sucursal)</div>
+        <div style="color: #888;">🏦 Transferencia SPEI</div>
+        <div style="color: #888;">💳 Visa / MasterCard (Crédito o Débito)</div>
+        <div style="color: #888;">📱 Micro-Pago / Monedero</div>
+        <div style="color: #888;">📱 Monedero Belcar</div>
+        <div style="color: #888;">🏦 Cheque Electrónico</div>
+        <div style="color: #888;">🏧 Depósito / Cajero</div>
+    </div>
+</section>
+
+<section class="info-section">
+    <div class="info-card">
+        <h3>¿Qué es Belcar?</h3>
+        <p>Referencia en el mercado de lujo. Conectamos coleccionistas con vehículos exclusivos, garantizando una experiencia de compra segura y premium.</p>
+    </div>
+    <div class="info-card">
+        <h3>¿Por qué elegirnos?</h3>
+        <ul>
+            <li>Certificado de autenticidad</li>
+            <li>Inspección mecánica 150 puntos</li>
+            <li>Logística segura a todo México</li>
+            <li>Precios competitivos</li>
+        </ul>
+    </div>
+    <div class="info-card">
+        <h3>Público Exclusivo</h3>
+        <p>Diseñado para conocedores. Entregamos piezas de ingeniería y arte para quienes entienden que conducir es una pasión.</p>
+    </div>
+</section>
+
+<div class="telemetry-strip">
+    <div class="status-item">
+        <span class="dot green"></span> SYSTEM STATUS: ONLINE
+    </div>
+    <div class="status-item">
+        UPTIME: 99.99%
+    </div>
+    <div class="status-item">
+        <span class="dot yellow"></span> LATENCY: 42ms
+    </div>
+    <div class="status-item">
+        SERVER: BLCR-MX-01
+    </div>
+</div>
+
+<footer>
+    <div class="footer-container">
+        <div class="footer-col">
+            <h4>BELCAR</h4>
+            <p>Tu destino premium para autos deportivos y de colección.</p>
+        </div>
+        <div class="footer-col">
+            <h4>EXPLORAR</h4>
+            <a href="#">Audi Sport</a>
+            <a href="#">Porsche</a>
+            <a href="#">Novedades</a>
+            
+        </div>
+        <div class="footer-col">
+            <h4>LEGAL</h4>
+            <a href="aviso_privacidad.html">Aviso de Privacidad</a>
+            <a href="Terminos.html">Términos</a>
+            <a href="#" onclick="mostrarModalCookies()">Política de Cookies</a>
+            <a href="cerificacion.html">Certificación</a>
+            <a href="garantias.html">Garantías</a>
+        </div>
+        <div class="footer-col">
+            <h4>CONTACTO</h4>
+            <p>📍 Aguascalientes, MX</p>
+            <p>✉️ ventas@belcar.com</p>
+            <p>🛒 belcarstore.com</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        &copy; 2021-2025 Belcar.com. Todos los derechos reservados.
+    </div>
+</footer>
+
+<div id="modal-fondo">
+    <div class="modal-contenido">
+        <span class="cerrar-modal" id="btn-cerrar-modal" onclick="cerrarModalCookies()">&times;</span>
+        
+        <h3>Política de Cookies</h3>
+        <p>Información que recopilamos para darte una mejor personalización y experiencia dentro del sitio:</p>
+        <ul>
+            <li>Cookies de sesión</li>
+            <p>Se recopilará tu información para mantener tus preferencias sin importar las acciones que realices dentro del sitio.</p>
+            
+            <li>Cookies de preferencias</li>
+            <p>Se guardarán los filtros y búsquedas que realices para cuando vuelvas a visitar el sitio.</p>
+            
+            <li>Cookies analíticas</li>
+            <p>Se mostrarán los modelos de autos más visitados en base a la actividad dentro del sitio.</p>
+            
+            <li>Cookies publicitarias</li>
+            <p>Se personalizarán las visitas antiguas de los productos visitados.</p>
+        </ul>
+        <p style="font-size: 0.9em; color: #888; margin-top: 20px;">
+            Haz clic en "Aceptar" en el banner inferior para aceptar nuestros términos.
+        </p>
+    </div>
+</div>
+
+<div id="cookie-banner" class="cookie-bar">
+    <span style="color: #ccc;">Usamos cookies para mejorar tu experiencia. Al continuar navegando se aceptarán nuestros términos.</span>
+    <span class="link-cookie" onclick="mostrarModalCookies()">Leer política completa</span>
+    <button class="btn-cookie" onclick="aceptarCookies()">Aceptar</button>
+</div>
+
+<script>
+    // --- LÓGICA COOKIES ---
+    function mostrarModalCookies() { document.getElementById('modal-fondo').style.display = 'block'; }
+    function cerrarModalCookies() { document.getElementById('modal-fondo').style.display = 'none'; }
+    function aceptarCookies() { document.getElementById('cookie-banner').style.display = 'none'; cerrarModalCookies(); }
+
+    // --- LÓGICA MENÚS ---
+    function toggleHamburger() {
+        const menu = document.getElementById('hamburgerMenu');
+        menu.style.display = (menu.style.display === 'block') ? 'none' : 'block';
+    }
+    function togglePerfil() {
+        const menu = document.getElementById('submenuPerfil');
+        menu.style.display = (menu.style.display === 'block') ? 'none' : 'block';
+    }
+
+    // --- LÓGICA CARRITO + LOCALSTORAGE (PARA PERFIL) ---
+    // Recuperamos si ya había algo guardado
+    let carrito = JSON.parse(localStorage.getItem('carritoBelcar')) || [];
+    actualizarCarritoUI();
+
+    function agregarAlCarrito(nombre, precio) {
+        carrito.push({ nombre: nombre, precio: precio });
+        // GUARDAMOS EN LOCALSTORAGE (Clave para que aparezca en Perfil)
+        localStorage.setItem('carritoBelcar', JSON.stringify(carrito));
+        
+        actualizarCarritoUI();
+        // Feedback sutil
+        alert("✅ Agregado: " + nombre);
+    }
+
+    // --- LÓGICA CARRITO ACTUALIZADA ---
+
+    function actualizarCarritoUI() {
+        const lista = document.getElementById('lista-carrito');
+        const contador = document.getElementById('contador-carrito');
+        const totalSpan = document.getElementById('total-carrito');
+        
+        lista.innerHTML = '';
+        let total = 0;
+
+        carrito.forEach((item, index) => { // Agregamos 'index' para saber cuál borrar
+            total += item.precio;
+            const li = document.createElement('li');
+            li.style.display = "flex";
+            li.style.justifyContent = "space-between";
+            li.style.alignItems = "center";
+            li.style.marginBottom = "10px";
+            
+            // HTML con el botón de eliminar (X roja)
+            li.innerHTML = `
+                <div style="flex-grow: 1;">
+                    <span style="color:#ddd; display:block;">${item.nombre}</span>
+                    <span style="color:var(--accent-blue); font-size:0.9em;">$${item.precio.toLocaleString()}</span>
+                </div>
+                <button onclick="eliminarItem(${index})" style="background:none; border:none; color:#ff4444; cursor:pointer; font-weight:bold; padding:5px;">
+                    ✖
+                </button>
+            `;
+            lista.appendChild(li);
+        });
+
+        contador.innerText = carrito.length;
+        totalSpan.innerText = "$" + total.toLocaleString() + " MXN";
+        
+        // Opcional: Si está vacío, mostrar mensaje
+        if(carrito.length === 0) {
+            lista.innerHTML = '<li style="color:#666; text-align:center;">El carrito está vacío</li>';
+        }
+    }
+
+    // FUNCION PARA BORRAR UNO A UNO DEL CARRITO
+    function eliminarItem(index) {
+        // 1. Borrar del arreglo usando el índice
+        carrito.splice(index, 1);
+        
+        // 2. Actualizar la memoria local (IMPORTANTE)
+        localStorage.setItem('carritoBelcar', JSON.stringify(carrito));
+        
+        // 3. Redibujar el carrito
+        actualizarCarritoUI();
+    }
+
+    function toggleCarrito() {
+        const modal = document.getElementById('modal-carrito');
+        modal.style.display = (modal.style.display === 'block') ? 'none' : 'block';
+    }
+
+    function irAPagar() {
+        if(carrito.length > 0) {
+            window.location.href = 'pago.html';
+        } else {
+            alert("El carrito está vacío");
+        }
+    }
+</script>
+
+</body>
+</html>

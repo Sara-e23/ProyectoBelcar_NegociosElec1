@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Transferencia Bancaria | Belcar</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: #f4f4f4; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            min-height: 100vh; 
+            margin: 0; 
+        }
+
+        .contenedor-pago { 
+            background: white; 
+            padding: 40px; 
+            border-radius: 12px; /* Bordes un poco más suaves */
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08); /* Sombra más elegante */
+            max-width: 450px; 
+            width: 90%; /* Para que se vea bien en celular */
+        }
+
+        h2 {
+            color: #333;
+            margin-bottom: 25px;
+            font-size: 24px;
+        }
+
+        /* Estilo tipo "Tarjeta de información" para los datos del banco */
+        .datos-banco {
+            background-color: #f9f9f9;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: left; /* Los datos se leen mejor a la izquierda */
+            margin-bottom: 25px;
+        }
+
+        .datos-banco p {
+            margin-top: 0;
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        /* Quitamos los puntos de la lista y damos espacio */
+        .datos-banco ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        /* Flexbox para separar la etiqueta (Banco) del valor (BanBeli) */
+        .datos-banco li {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 15px;
+            border-bottom: 1px dashed #ddd; /* Línea separadora sutil */
+            padding-bottom: 5px;
+        }
+
+        .datos-banco li:last-child {
+            border-bottom: none;
+        }
+
+        /* Estilos para el formulario */
+        label {
+            display: block;
+            text-align: left;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #444;
+            font-size: 14px;
+        }
+
+        input[type="text"], 
+        input[type="file"] {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box; /* Para que el padding no rompa el ancho */
+            font-size: 14px;
+        }
+
+        /* Botón principal */
+        button[type="submit"] {
+            background: #000;
+            color: white;
+            padding: 15px;
+            width: 100%;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button[type="submit"]:hover {
+            background: #333;
+        }
+
+        .nota-pie {
+            font-size: 12px;
+            color: #888;
+            margin-top: 20px;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="contenedor-pago">
+        <h2>Transferencia Bancaria</h2>
+        
+        <div class="datos-banco">
+            <p>Realiza tu pago a la siguiente cuenta:</p>
+            <ul>
+                <li><strong>Banco:</strong> <span>BanBeli (Simulado)</span></li>
+                <li><strong>Beneficiario:</strong> <span>Belcar S.A.</span></li>
+                <li><strong>CLABE:</strong> <span>1234 5678 9012 3456 78</span></li>
+                <li><strong>Referencia:</strong> <span>PEDIDO-001</span></li>
+                <li><strong>Total a pagar:</strong> <span style="color:#2ecc71; font-weight:bold;">$5,000.00</span></li>
+            </ul>
+        </div>
+
+        <form action="confirmacion.html">
+            <label for="folio">Ingresa el folio de tu transferencia:</label>
+            <input type="text" id="folio" placeholder="Ej. 884422">
+            
+            <label for="comprobante">Subir comprobante (Simulado):</label>
+            <input type="file" id="comprobante">
+
+            <button type="submit">Notificar Pago</button>
+        </form>
+        
+        <span class="nota-pie">Nota: Entorno de pruebas, no realices transferencias reales.</span>
+    </div>
+</body>
+</html>

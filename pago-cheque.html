@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Cheque Electrónico | Belcar</title>
+    <style>
+        body { font-family: sans-serif; background: #f4f4f4; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .check-container { background: white; padding: 30px; border-radius: 5px; width: 600px; border: 1px solid #ccc; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .check-header { display: flex; justify-content: space-between; border-bottom: 2px solid #333; padding-bottom: 10px; margin-bottom: 20px; }
+        .field { margin-bottom: 15px; }
+        label { display: block; font-weight: bold; font-size: 12px; color: #555; }
+        input { width: 100%; padding: 8px; background: #f9f9f9; border: 1px solid #ddd; box-sizing: border-box; font-family: 'Courier New', monospace; }
+        .btn-issue { background: #007bff; color: white; padding: 12px; border: none; width: 100%; cursor: pointer; font-weight: bold; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <div class="check-container">
+        <div class="check-header">
+            <h3>e-CHECK | Emisión Digital</h3>
+            <div style="text-align: right;">NO. 0001829<br>FECHA: 2025-12-05</div>
+        </div>
+        
+        <form action="confirmacion.html">
+            <div class="field">
+                <label>PÁGUESE A LA ORDEN DE:</label>
+                <input type="text" value="BELCAR AUTOMOTIVE S.A. de C.V." readonly style="background: #eee;">
+            </div>
+            
+            <div class="field">
+                <label>MONTO DE:</label>
+                <input type="text" value="$5,000.00 (CINCO MIL PESOS 00/100 M.N.)" readonly style="background: #eee;">
+            </div>
+
+            <div style="display: flex; gap: 10px;">
+                <div class="field" style="flex:1;">
+                    <label>INSTITUCIÓN BANCARIA</label>
+                    <input type="text" placeholder="Ej. BBVA Bancomer">
+                </div>
+                <div class="field" style="flex:1;">
+                    <label>NÚMERO DE CUENTA (MOCK)</label>
+                    <input type="text" placeholder="0000-0000-0000">
+                </div>
+            </div>
+            <p style="font-size: 11px; color: #999; text-align: center; margin-top: 10px;">
+                <a href="garantias.html" style="font-size: 10px; color: rgb(6, 131, 2);">GARANTÍA</a>
+            </p>
+
+            <button type="submit" class="btn-issue">EMITIR CHEQUE DIGITAL</button>
+        </form>
+        <a href="metodos.html" style="display:block; text-align:center; margin-top:15px; font-size:12px; color:#333;">Volver</a>
+    </div>
+</body>
+</html>
